@@ -8,13 +8,20 @@
     <meta charset="utf-8" />
     <!-- The page is a desk's: a field beside a panel. A phone lays it out
          at that width and shows it whole, zoomed out. -->
-    <meta name="viewport" content="width=1100" />
+    <meta name="viewport" content="width=1280" />
     <title>@BUNNY_APP_NAME@</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    />
     <style>
       html,
       body {
         margin: 0;
         height: 100%;
+        background: #0b0f0a;
       }
       #app {
         position: fixed;
@@ -25,6 +32,35 @@
   </head>
   <body>
     <div id="app" tabindex="0"></div>
-    @BUNNY_SCRIPTS@
+    <!-- The app draws its own text with the page's fonts, and it keeps the
+         measure of a word once it has it. So the two families load first,
+         and only then the app's scripts run, in their order. A slow font
+         holds the page two and a half seconds at most. -->
+    <template id="boot">@BUNNY_SCRIPTS@</template>
+    <script>
+      (async () => {
+        const faces = [
+          '800 148px "Bricolage Grotesque"',
+          '700 30px "Bricolage Grotesque"',
+          '600 15px "Bricolage Grotesque"',
+          '400 16px "Bricolage Grotesque"',
+          '400 12px "JetBrains Mono"',
+          '600 12px "JetBrains Mono"',
+          'italic 400 12px "JetBrains Mono"',
+        ];
+        const loaded = Promise.all(faces.map((face) => document.fonts.load(face))).catch(() => {});
+        await Promise.race([loaded, new Promise((done) => setTimeout(done, 2500))]);
+        for (const held of document.getElementById("boot").content.querySelectorAll("script")) {
+          const script = document.createElement("script");
+          if (held.hasAttribute("src")) {
+            script.src = held.getAttribute("src");
+            script.async = false;
+          } else {
+            script.textContent = held.textContent;
+          }
+          document.body.appendChild(script);
+        }
+      })();
+    </script>
   </body>
 </html>

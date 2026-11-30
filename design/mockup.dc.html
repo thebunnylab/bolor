@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bolor — o frasco</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#0B0F0A}
+a{color:#F5D90A}a:hover{color:#FFF1A0}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes breathe{0%,100%{opacity:.92}50%{opacity:.62}}
+@keyframes throb{0%,100%{r:14}50%{r:22}}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) translateY(-3px)}}
+.flow{animation:flow 1.1s linear infinite}
+.vein{animation:breathe 3.4s ease-in-out infinite}
+.halo{animation:throb 2.6s ease-in-out infinite}
+.sticker{animation:wobble 5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.flow,.vein,.halo,.sticker{animation:none}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1000px; box-sizing: border-box; background: #0B0F0A; color: #EFE6CC; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 28px 32px 36px">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA48E; border-bottom: 1px dashed #2A3326; padding-bottom: 14px">
+<span>Espécime nº 07 · <em style="font-style: italic; text-transform: none; color: #EFE6CC">Physarum polycephalum</em></span>
+<span>Hack Brasil 2026 · Trilha 07 · Logística &amp; automação</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<section style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 12px">
+<h1 style="margin: 0; font-size: 148px; line-height: 0.82; font-weight: 800; letter-spacing: -0.06em; color: #F5D90A; font-variation-settings: 'opsz' 96">bo<br>lor</h1>
+<p style="margin: 0; font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: #EFE6CC">O melhor planejador de rotas não tem cérebro.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #B9C0AC; max-width: 340px">Solte suas cidades na placa. O bolor cresce entre elas, engorda os caminhos que valem a pena e deixa o resto morrer de fome. O que sobra é a sua malha.</p>
+<div class="sticker" style="align-self: flex-start; background: #F5D90A; color: #0B0F0A; padding: 14px 18px; font-weight: 800; font-size: 20px; line-height: 1.05; letter-spacing: -0.01em; border-radius: 4px 18px 6px 22px; transform: rotate(-4deg); max-width: 220px">nenhum neurônio<br>foi usado nesta<br>rota.</div>
+<p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA48E; max-width: 320px">Em 2010, com flocos de aveia num mapa, ele redesenhou a ferrovia de Tóquio. Tão boa quanto a de verdade. Agora é o seu mapa.<br><br>Tero et al., <em>Science</em> 327, 439–442 (2010).</p>
+</section>
+
+<section style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="position: relative; width: 100%; max-width: 720px; aspect-ratio: 1 / 1">
+<svg viewBox="0 0 700 700" role="img" aria-label="Placa de Petri com o bolor ligando as capitais do Brasil" style="width: 100%; height: 100%; display: block">
+<defs>
+<pattern id="salt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+<rect width="3" height="8" fill="#FFFFFF"></rect>
+</pattern>
+<clipPath id="dish"><circle cx="350" cy="350" r="326"></circle></clipPath>
+</defs>
+<circle cx="350" cy="350" r="346" fill="none" stroke="#2A3326" stroke-width="2"></circle>
+<circle cx="350" cy="350" r="336" fill="none" stroke="#3B4734" stroke-width="1" stroke-dasharray="2 9"></circle>
+<circle cx="350" cy="350" r="326" fill="#111810"></circle>
+<g clip-path="url(#dish)">
+<sc-for list="{{ mesh }}" as="m" hint-placeholder-count="20">
+<path d="{{ m.d }}" fill="none" stroke="#5E6B2A" stroke-width="{{ m.w }}" stroke-linecap="round" opacity="0.35"></path>
+</sc-for>
+<path d="M120 455 Q185 495 255 560" fill="none" stroke="url(#salt)" stroke-width="26" stroke-linecap="round" opacity="0.85"></path>
+<g class="vein">
+<sc-for list="{{ edges }}" as="e" hint-placeholder-count="13">
+<path d="{{ e.d }}" fill="none" stroke="#F5D90A" stroke-width="{{ e.w }}" stroke-linecap="round"></path>
+</sc-for>
+</g>
+<sc-for list="{{ trunks }}" as="e" hint-placeholder-count="6">
+<path class="flow" d="{{ e.d }}" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+</sc-for>
+<circle class="halo" cx="380" cy="380" r="14" fill="none" stroke="#F5D90A" stroke-width="1.5" opacity="0.7"></circle>
+<sc-for list="{{ cities }}" as="c" hint-placeholder-count="14">
+<g>
+<ellipse cx="{{ c.x }}" cy="{{ c.y }}" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="{{ c.t }}"></ellipse>
+<text x="{{ c.lx }}" y="{{ c.ly }}" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">{{ c.name }}</text>
+</g>
+</sc-for>
+<text x="128" y="436" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="0.12em">SAL</text>
+</g>
+<sc-for list="{{ ticks }}" as="k" hint-placeholder-count="60">
+<line x1="{{ k.x1 }}" y1="{{ k.y1 }}" x2="{{ k.x2 }}" y2="{{ k.y2 }}" stroke="#3B4734" stroke-width="1"></line>
+</sc-for>
+</svg>
+<div style="position: absolute; top: 4%; right: 2%; transform: rotate(8deg); background: #EFE6CC; color: #0B0F0A; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; padding: 8px 10px; border-radius: 2px">
+<div style="font-weight: 600">PLACA 01 · BRASIL</div>
+<div>14 flocos · 1 serra de sal</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA48E">
+<span>crescendo há 14h22</span>
+<span>1.500 nós · 4.500 tubos</span>
+<span>roda no seu aparelho, sem servidor</span>
+</div>
+</section>
+
+<section style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-top: 12px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Na sua mão</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ tools }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">{{ t.name }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.3">{{ t.what }}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #B9C0AC">{{ hint }}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Fome do bolor</h2>
+<div style="display: flex; gap: 6px; background: #161E14; border: 1px solid #2A3326; border-radius: 999px; padding: 5px">
+<sc-for list="{{ hungers }}" as="h" hint-placeholder-count="3">
+<button type="button" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="{{ h.style }}">{{ h.name }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #EFE6CC">{{ mood }}</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Carregar capitais</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Jogar aveia</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Lavar a placa</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 0; border-top: 1px dashed #2A3326">
+<h2 style="margin: 14px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Leitura da placa</h2>
+<sc-for list="{{ readings }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed #2A3326">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700">{{ r.name }}</span>
+<span style="font-size: 13px; line-height: 1.35; color: #9AA48E">{{ r.note }}</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; color: #F5D90A; letter-spacing: -0.03em; white-space: nowrap">{{ r.value }}</span>
+</div>
+</sc-for>
+</div>
+
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tool: 'aveia', hunger: 'media' };
+  }
+  curve(a, b, i) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const k = (i % 2 ? 1 : -1) * 0.13;
+    const cx = (a[0] + b[0]) / 2 - dy * k, cy = (a[1] + b[1]) / 2 + dx * k;
+    return 'M' + a[0] + ' ' + a[1] + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b[0] + ' ' + b[1];
+  }
+  renderVals() {
+    const C = {
+      A: [170, 200, 'Manaus'], B: [400, 140, 'Belém'], C: [560, 210, 'Fortaleza'],
+      D: [600, 300, 'Recife'], E: [540, 400, 'Salvador'], F: [380, 380, 'Brasília'],
+      G: [330, 440, 'Goiânia'], H: [470, 480, 'BH'], I: [520, 565, 'Rio'],
+      J: [410, 585, 'São Paulo'], K: [345, 625, 'Curitiba'], L: [275, 650, 'P. Alegre'],
+      M: [230, 380, 'Cuiabá'], N: [130, 300, 'P. Velho']
+    };
+    const tree = [['A','N',5],['N','M',6],['M','G',8],['G','F',12],['F','B',8],['B','C',6],['C','D',5],['D','E',7],['E','H',9],['H','I',7],['H','J',11],['J','K',7],['K','L',5]];
+    const more = { magra: [], media: [['F','H',6],['I','J',5]], gulosa: [['F','H',7],['I','J',6],['A','B',4],['G','J',5],['C','E',4],['M','K',3],['M','A',3],['F','E',4]] };
+    const hunger = this.state.hunger;
+    const list = tree.concat(more[hunger]);
+    const edges = list.map((e, i) => ({ d: this.curve(C[e[0]], C[e[1]], i), w: e[2] }));
+    const trunks = edges.filter((e) => e.w >= 7);
+    const cities = Object.keys(C).map((k, i) => {
+      const c = C[k];
+      return { x: c[0], y: c[1], name: c[2], lx: c[0] + 12, ly: c[1] - 10, t: 'rotate(' + ((i * 47) % 90 - 45) + ' ' + c[0] + ' ' + c[1] + ')' };
+    });
+    const mesh = [];
+    for (let i = 0; i < 110; i++) {
+      const r = (n) => { const s = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return s - Math.floor(s); };
+      const x = 40 + r(1) * 620, y = 40 + r(2) * 620;
+      const ang = r(3) * Math.PI * 2, len = 20 + r(4) * 50;
+      const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+      mesh.push({ d: 'M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' Q' + (x + r(5) * 30 - 15).toFixed(0) + ' ' + (y + r(6) * 30 - 15).toFixed(0) + ' ' + x2.toFixed(0) + ' ' + y2.toFixed(0), w: (0.6 + r(7) * 1.4).toFixed(1) });
+    }
+    const ticks = [];
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2, long = i % 6 === 0;
+      const r1 = 340, r2 = long ? 352 : 346;
+      ticks.push({ x1: (350 + Math.cos(a) * r1).toFixed(1), y1: (350 + Math.sin(a) * r1).toFixed(1), x2: (350 + Math.cos(a) * r2).toFixed(1), y2: (350 + Math.sin(a) * r2).toFixed(1) });
+    }
+    const toolDefs = [
+      { id: 'aveia', name: 'Aveia', what: 'vira cidade', hint: 'Clique e solte um floco. É comida: o bolor vai atrás.' },
+      { id: 'sal', name: 'Sal', what: 'vira barreira', hint: 'Arraste pra salgar o terreno. Serra, rio, área proibida: ele odeia sal e dá a volta.' },
+      { id: 'raspa', name: 'Raspa', what: 'apaga', hint: 'Passe por cima pra raspar aveia ou sal. A rede se reorganiza sozinha.' }
+    ];
+    const tools = toolDefs.map((t) => {
+      const on = this.state.tool === t.id;
+      return { name: t.name, what: t.what, on: on ? 'true' : 'false', pick: () => this.setState({ tool: t.id }),
+        style: 'min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px; text-align: left; cursor: pointer; font-family: inherit; border-radius: 14px 4px 14px 4px; ' + (on ? 'background: #F5D90A; color: #0B0F0A; border: 1px solid #F5D90A' : 'background: #161E14; color: #EFE6CC; border: 1px solid #2A3326') };
+    });
+    const hint = toolDefs.find((t) => t.id === this.state.tool).hint;
+    const hungerDefs = [
+      { id: 'magra', name: 'Magra', mood: 'Faminto e pão-duro: liga todo mundo com o mínimo de tubo. Caiu um trecho, alguém fica ilhado.', read: ['1,02×', '1,41×', '0%'] },
+      { id: 'media', name: 'Média', mood: 'Já sobra energia pra uns atalhos e as primeiras rotas de reserva.', read: ['1,19×', '1,22×', '18%'] },
+      { id: 'gulosa', name: 'Gulosa', mood: 'Banquete. Atalho pra todo lado: mais tubo, viagem mais curta, e nenhum corte isola ninguém.', read: ['1,47×', '1,09×', '46%'] }
+    ];
+    const hungers = hungerDefs.map((h) => {
+      const on = hunger === h.id;
+      return { name: h.name, on: on ? 'true' : 'false', pick: () => this.setState({ hunger: h.id }),
+        style: 'flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; ' + (on ? 'background: #F5D90A; color: #0B0F0A' : 'background: transparent; color: #EFE6CC') };
+    });
+    const cur = hungerDefs.find((h) => h.id === hunger);
+    const readings = [
+      { name: 'Tubo gasto', note: 'comparado com o mínimo possível em linha reta', value: cur.read[0] },
+      { name: 'Volta extra', note: 'quanto a viagem é mais longa que a linha reta', value: cur.read[1] },
+      { name: 'Aguenta corte', note: 'da rede pode cair sem ilhar nenhuma cidade', value: cur.read[2] }
+    ];
+    return { edges, trunks, cities, mesh, ticks, tools, hint, hungers, mood: cur.mood, readings };
+  }
+}
+</script>
+</body>
+</html>

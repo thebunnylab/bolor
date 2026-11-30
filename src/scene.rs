@@ -1,24 +1,32 @@
-//! The scene: the one mold of the page and the names of its cities.
+//! The scene: the one mold of the page, on its plate.
 //!
 //! The mold is some thousands of tubes, and it changes twenty-five times
 //! a second. It lives here, in one place of the thread, and not in the
-//! view model: the model holds what the page SHOWS of it — a beat, a
-//! measure, a count — and the field reads the tubes where they are when
+//! view model: the model holds what the page SHOWS of it — a pulse, a
+//! measure, a count — and the plate reads the tubes where they are when
 //! it paints.
+//!
+//! The plate is a Petri dish: a circle. The mesh is a square, and the
+//! nodes past the glass are sealed — barriers that no tool lifts.
 
 use std::cell::{Cell, RefCell};
 
-use crate::mold::Mold;
+use crate::mold::{Mold, Node};
 
-/// The field the mold lives on, in its own units. The page scales it to
-/// the box it is given.
-pub const WIDTH: f64 = 960.0;
-pub const HEIGHT: f64 = 700.0;
-pub const SPACING: f64 = 22.0;
+/// The square the mesh covers, in the plate's own units. The page scales
+/// it to the box it is given.
+pub const SIDE: f64 = 700.0;
+pub const SPACING: f64 = 18.0;
+
+/// The agar: the mold lives within this distance of the centre.
+pub const AGAR: f64 = 316.0;
 
 /// How long the mold goes on after the last touch: a minute at 25 beats
 /// a second. Then the page rests until the next touch.
 const AWAKE: u32 = 1500;
+
+/// Beats in a second.
+pub const BEATS: u32 = 25;
 
 /// The capitals the page opens with: name, latitude, longitude.
 pub const CAPITALS: [(&str, f64, f64); 20] = [
@@ -44,45 +52,71 @@ pub const CAPITALS: [(&str, f64, f64); 20] = [
     ("Teresina", -5.09, -42.80),
 ];
 
-/// What the hand does on the field.
+/// What the hand holds over the plate.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Tool {
+    /// An oat flake: a city. The mold goes after it.
     #[default]
-    City,
-    Barrier,
-    Eraser,
+    Oat,
+    /// Salt: a barrier. The mold goes around it.
+    Salt,
+    /// The scraper: it takes oat and salt away.
+    Scraper,
+}
+
+/// Whether a node is on the agar, or past the glass.
+pub fn on_agar(node: &Node) -> bool {
+    (node.x - SIDE * 0.5).powi(2) + (node.y - SIDE * 0.5).powi(2) <= AGAR * AGAR
 }
 
 pub struct Scene {
     pub mold: Mold,
     /// The cities that have a name, by their node.
     pub names: Vec<(usize, &'static str)>,
+    /// The beats since the mold last grew from nothing.
+    pub age: u32,
 }
 
 impl Scene {
     fn new() -> Scene {
-        let mut scene = Scene { mold: Mold::new(WIDTH, HEIGHT, SPACING, 2026), names: Vec::new() };
+        let mut scene = Scene { mold: Mold::new(SIDE, SIDE, SPACING, 2026), names: Vec::new(), age: 0 };
         scene.capitals();
         scene
     }
 
-    /// No city and no barrier.
+    /// Closes the plate: every node past the glass is a barrier.
+    fn seal(&mut self) {
+        for node in &mut self.mold.nodes {
+            if !on_agar(node) {
+                node.blocked = true;
+            }
+        }
+    }
+
+    fn regrow(&mut self) {
+        self.mold.regrow();
+        self.age = 0;
+    }
+
+    /// A washed plate: no oat and no salt.
     pub fn clear(&mut self) {
         self.mold.cities.clear();
         self.names.clear();
         for node in &mut self.mold.nodes {
             node.blocked = false;
         }
+        self.seal();
+        self.regrow();
     }
 
     /// The capitals of Brazil, each at its own latitude and longitude.
     pub fn capitals(&mut self) {
         self.clear();
-        let side = 650.0;
-        let (left, top) = ((WIDTH - side) * 0.5, (HEIGHT - side) * 0.5);
+        let side = 560.0;
+        let edge = (SIDE - side) * 0.5;
         for (name, latitude, longitude) in CAPITALS {
-            let x = left + (longitude + 65.0) / 31.5 * side;
-            let y = top + (0.5 - latitude) / 31.5 * side;
+            let x = edge + (longitude + 65.0) / 31.5 * side;
+            let y = edge + (0.5 - latitude) / 31.5 * side;
             if let Some(node) = self.mold.nearest(x, y)
                 && !self.mold.cities.contains(&node)
             {
@@ -90,10 +124,10 @@ impl Scene {
                 self.names.push((node, name));
             }
         }
-        self.mold.regrow();
+        self.regrow();
     }
 
-    /// Eleven cities by chance, none too near another.
+    /// Eleven flakes thrown by chance, none too near another.
     pub fn scatter(&mut self, mut seed: u64) {
         self.clear();
         let mut random = move || {
@@ -103,55 +137,82 @@ impl Scene {
             (seed >> 11) as f64 / (1u64 << 53) as f64
         };
         while self.mold.cities.len() < 11 {
-            let (x, y) = (60.0 + random() * (WIDTH - 120.0), 60.0 + random() * (HEIGHT - 120.0));
+            // a point of the disc, even over its area
+            let (turn, reach) = (random() * std::f64::consts::TAU, random().sqrt() * (AGAR - 36.0));
+            let (x, y) = (SIDE * 0.5 + turn.cos() * reach, SIDE * 0.5 + turn.sin() * reach);
             let far = self.mold.cities.iter().all(|city| {
                 let node = self.mold.nodes[*city];
-                (node.x - x).powi(2) + (node.y - y).powi(2) > 110.0 * 110.0
+                (node.x - x).powi(2) + (node.y - y).powi(2) > 100.0 * 100.0
             });
             if let Some(node) = self.mold.nearest(x, y).filter(|_| far) {
                 self.mold.cities.push(node);
             }
         }
-        self.mold.regrow();
+        self.regrow();
     }
 
-    /// The hand on the field, at a point in the field's own units.
+    /// How many grains of salt lie on the agar.
+    pub fn salt(&self) -> usize {
+        self.mold.nodes.iter().filter(|node| node.blocked && on_agar(node)).count()
+    }
+
+    /// The nodes and the tubes of the agar.
+    pub fn mesh(&self) -> (usize, usize) {
+        let nodes = &self.mold.nodes;
+        (
+            nodes.iter().filter(|node| on_agar(node)).count(),
+            self.mold.tubes.iter().filter(|tube| on_agar(&nodes[tube.a]) && on_agar(&nodes[tube.b])).count(),
+        )
+    }
+
+    /// The hand on the plate, at a point in the plate's own units.
     /// `press` is the first touch of a stroke; the rest of the stroke
     /// only paints. `true` when the scene changed.
     pub fn hand(&mut self, tool: Tool, x: f64, y: f64, press: bool) -> bool {
-        match tool {
-            Tool::City if press => {
-                self.toggle_city(x, y);
-                true
+        let changed = match tool {
+            Tool::Oat if press => self.drop_oat(x, y),
+            Tool::Oat => false,
+            Tool::Salt => self.mold.paint(x, y, 22.0, true),
+            Tool::Scraper => {
+                let before = self.mold.cities.len();
+                let nodes = &self.mold.nodes;
+                self.mold.cities.retain(|city| (nodes[*city].x - x).powi(2) + (nodes[*city].y - y).powi(2) > 22.0 * 22.0);
+                let scraped = self.mold.cities.len() != before;
+                let lifted = self.mold.paint(x, y, 22.0, false);
+                self.seal();
+                scraped || lifted
             }
-            Tool::City => false,
-            tool => {
-                let changed = self.mold.paint(x, y, 26.0, tool == Tool::Barrier);
-                if changed {
-                    // a city under a new barrier is gone, and its name with it
-                    let cities = &self.mold.cities;
-                    self.names.retain(|(city, _)| cities.contains(city));
-                    self.mold.spread(0.35);
-                }
-                changed
-            }
+        };
+        if changed {
+            // a flake under new salt is gone, and its name with it
+            let cities = &self.mold.cities;
+            self.names.retain(|(city, _)| cities.contains(city));
+            self.mold.spread(0.35);
         }
+        changed
     }
 
-    /// A city goes where there was none, and a city that was pressed
-    /// goes away. The mold spreads again around the network it has.
-    fn toggle_city(&mut self, x: f64, y: f64) {
-        let hit = self.mold.cities.iter().position(|city| {
+    /// A flake goes where there was none. A press on a flake is no new
+    /// flake.
+    fn drop_oat(&mut self, x: f64, y: f64) -> bool {
+        let taken = self.mold.cities.iter().any(|city| {
             let node = self.mold.nodes[*city];
-            (node.x - x).powi(2) + (node.y - y).powi(2) < 18.0 * 18.0
+            (node.x - x).powi(2) + (node.y - y).powi(2) < 16.0 * 16.0
         });
-        if let Some(index) = hit {
-            let node = self.mold.cities.remove(index);
-            self.names.retain(|(named, _)| *named != node);
-        } else if let Some(node) = self.mold.nearest(x, y) {
-            self.mold.cities.push(node);
+        if taken {
+            return false;
         }
-        self.mold.spread(0.35);
+        match self.mold.nearest(x, y).filter(|node| {
+            let node = self.mold.nodes[*node];
+            (node.x - x).powi(2) + (node.y - y).powi(2) < (SPACING * 2.0).powi(2)
+        }) {
+            Some(node) => {
+                self.mold.cities.push(node);
+                true
+            }
+            // past the glass, or on salt: nothing to stand on
+            None => false,
+        }
     }
 }
 
@@ -181,14 +242,15 @@ pub fn beat(appetite: f64) -> bool {
     }
     AWAKE_FOR.with(|awake| awake.set(left - 1));
     SCENE.with(|scene| {
-        let mold = &mut scene.borrow_mut().mold;
-        if (mold.appetite - appetite).abs() > 1e-9 {
+        let scene = &mut *scene.borrow_mut();
+        if (scene.mold.appetite - appetite).abs() > 1e-9 {
             // a new appetite is a new mold: it grows again from the start
-            mold.appetite = appetite;
-            mold.regrow();
+            scene.mold.appetite = appetite;
+            scene.regrow();
             AWAKE_FOR.with(|awake| awake.set(AWAKE));
         }
-        mold.step(0.16);
+        scene.mold.step(0.16);
+        scene.age += 1;
     });
     true
 }

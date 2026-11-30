@@ -44,24 +44,28 @@ equilíbrio sozinho, e um único botão muda o equilíbrio.
 
 ## O que dá para fazer na página
 
-- **Pôr e tirar cidades** com um clique. O bolor se refaz em volta.
-- **Erguer barreiras** (uma serra, um lago, uma área proibida) arrastando
-  o mouse. A rede contorna.
-- **Mudar o apetite do bolor**: com pouco, ele mantém só o essencial; com
-  muito, abre atalhos e rotas de sobra.
-- **Abrir com as 20 capitais** nas suas latitudes e longitudes, ou
-  **sortear** um conjunto de cidades.
-- **Ler três números** que mudam ao vivo:
-  - **Extensão** — quanto a rede mede, comparada com a menor árvore que
+A página é uma bancada de laboratório. No meio, uma placa de Petri; nela,
+flocos de aveia são cidades (como no experimento de Tóquio) e sal é
+barreira (o bolor foge de sal).
+
+- **Aveia**: um clique solta um floco. É comida: o bolor vai atrás.
+- **Sal**: arraste para salgar o terreno — uma serra, um rio, uma área
+  proibida. A rede dá a volta.
+- **Raspa**: passe por cima para tirar aveia ou sal. A rede se reorganiza.
+- **Fome do bolor**: magra, média ou gulosa. Com pouca, ele liga todo
+  mundo com o mínimo de tubo; com muita, abre atalhos e rotas de reserva.
+- **Carregar capitais** põe as 20 capitais nas suas latitudes e
+  longitudes; **Jogar aveia** sorteia cidades; **Lavar a placa** limpa.
+- **Leitura da placa**, três números que mudam ao vivo:
+  - **Tubo gasto** — quanto a rede mede, comparada com a menor árvore que
     liga as cidades em linha reta.
-  - **Desvio médio** — quanto o caminho de cidade a cidade, pela rede, é
+  - **Volta extra** — quanto o caminho de cidade a cidade, pela rede, é
     mais longo que a linha reta.
-  - **Com rota alternativa** — que parte da rede pode ser cortada sem
-    isolar ninguém.
+  - **Aguenta corte** — que parte da rede pode cair sem ilhar ninguém.
 
 ## Como funciona
 
-O campo é uma malha fina de tubos (uns 1.500 nós e 4.500 tubos). Cada tubo
+A placa é uma malha fina de tubos (1.118 nós e 3.232 tubos). Cada tubo
 tem uma condutividade `D` e um comprimento `L`.
 
 1. Uma cidade bombeia fluido e outra recebe. A pressão em cada nó sai da
@@ -72,6 +76,8 @@ tem uma condutividade `D` e um comprimento `L`.
    `dD/dt = f(|Q|) − D`, com `f(Q) = Q^γ / (1 + Q^γ)` e `γ = 1,8`.
    Tubo que carrega fluxo engrossa. Tubo que não carrega afina e morre.
 3. Repete, 25 vezes por segundo.
+
+Mudar a fome faz o bolor crescer de novo do zero, com o novo apetite.
 
 Nenhum tubo sabe onde estão as cidades. A rede aparece porque um tubo
 largo rouba fluxo do vizinho estreito (`γ > 1`) e porque o crescimento
@@ -103,6 +109,8 @@ barreira manda a estrada dar a volta; sozinho, o bolor murcha.
   fronteira desenhados, e o bolor não sabe o que é mar.
 - A página foi desenhada para tela de mesa. No celular ela aparece
   inteira, reduzida.
+- Do desenho ficaram de fora o balanço do adesivo, o halo na cidade de
+  origem e os flocos tortos: cada floco é uma elipse reta.
 
 ## Como rodar
 
@@ -131,7 +139,8 @@ usa o que há de mais novo no framework:
   segundo e os números do painel só quando uma medição nova chega.
 
 A demo publicada é a pasta `build/web` no GitHub Pages: um arquivo wasm de
-1,2 MB e a cola em JavaScript do framework. Não há servidor: o bolor vive
+1,3 MB e a cola em JavaScript do framework. As duas fontes (Bricolage
+Grotesque e JetBrains Mono) vêm do Google Fonts. Não há servidor: o bolor vive
 no seu aparelho.
 
 ## Onde está cada coisa
@@ -141,10 +150,30 @@ no seu aparelho.
 | [`src/mold.rs`](src/mold.rs) | O modelo, as medidas da rede e os testes. Não depende do framework |
 | [`src/scene.rs`](src/scene.rs) | O bolor da página, os nomes das cidades e as ferramentas da mão |
 | [`src/model.rs`](src/model.rs) | O view model: o que a página mostra do bolor e os comandos |
-| [`src/field.rs`](src/field.rs) | A caixa que pinta o bolor e recebe o mouse |
-| [`src/views.rs`](src/views.rs) | Os componentes: a página, o painel e os cartões |
+| [`src/field.rs`](src/field.rs) | A placa de Petri: pinta o vidro, o bolor, a aveia e o sal, e recebe o mouse |
+| [`src/views.rs`](src/views.rs) | Os componentes: a página em três colunas, as teclas e as leituras |
 | [`src/lib.rs`](src/lib.rs) | A raiz, que cria o view model |
-| [`web/index.html`](web/index.html) | A página que hospeda o app no navegador |
+| [`web/index.html`](web/index.html) | A página que hospeda o app no navegador; carrega as fontes antes do app |
+| [`design/DESIGN.md`](design/DESIGN.md) | A direção de design: cores, tipografia, a placa, os textos |
+| [`design/mockup.dc.html`](design/mockup.dc.html) | O mockup da tela, como saiu do canvas de design |
+| [`design/page.html`](design/page.html) | O mockup achatado em HTML estático, a entrada do conversor |
+
+## Do desenho ao código
+
+O visual foi desenhado como uma página HTML e trazido para o bunny-ui
+pelo conversor do próprio framework:
+
+```bash
+bunny import html design/page.html --out page.rs
+```
+
+Ele abre a página num Chrome sem janela, lê cada caixa e o estilo
+calculado dela, e escreve um módulo com `pub fn view() -> impl View`:
+fontes, tamanhos, cores, cantos, bordas e rotações já como modificadores.
+O `src/views.rs` é esse módulo com nome nos componentes, as três colunas
+flexíveis no lugar das larguras fixas, e os controles ligados ao view
+model. A placa não passa pelo conversor: ela é pintada à mão em
+`src/field.rs`, quadro a quadro.
 
 ## Sobre o código
 
