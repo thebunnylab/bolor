@@ -1,0 +1,149 @@
+# Bolor
+
+**Deixa o bolor decidir a rota.**
+
+Você solta cidades num mapa. Um bolor simulado cobre o mapa inteiro, sente
+por onde o fluxo entre as cidades passa, engrossa os caminhos que valem a
+pena e deixa o resto morrer. O que sobra é uma rede de rotas — desenhada
+por um organismo sem cérebro, sem ninguém planejar.
+
+- **Demo:** https://thebunnylab.github.io/bolor/
+- **Trilha:** 07 — Logística & automação (Hack Brasil 2026)
+- **Time:** The Bunny Lab — André de Moraes Barros e Ricardo Glaz
+
+## De onde vem a ideia
+
+Em 2010, pesquisadores japoneses puseram flocos de aveia sobre um mapa da
+região de Tóquio, um floco por cidade, e soltaram o bolor limoso *Physarum
+polycephalum* no lugar da capital. Em cerca de um dia ele tinha ligado os flocos
+com uma rede de tubos comparável à malha ferroviária real de Tóquio em
+custo, eficiência e tolerância a falhas. O artigo é:
+
+> Tero, Takagi, Saigusa, Ito, Bebber, Fricker, Yumiki, Kobayashi, Nakagaki.
+> *Rules for Biologically Inspired Adaptive Network Design.*
+> Science 327, 439–442 (2010).
+
+Junto com o experimento, eles publicaram a matemática que reproduz o
+comportamento do bolor. O Bolor é essa matemática rodando ao vivo no seu
+navegador, com as suas cidades.
+
+## O problema
+
+Desenhar uma rede — de rotas de entrega, de centros de distribuição, de
+fibra, de ciclovias — é escolher entre três coisas que brigam entre si:
+
+| Você quer | Mas isso pede |
+|---|---|
+| Rede barata (pouco asfalto) | Caminhos longos e nenhuma rota reserva |
+| Caminhos diretos | Muita rede |
+| Aguentar um trecho interditado | Voltas e redundância, que custam |
+
+As ferramentas que resolvem isso com otimização clássica pedem um
+especialista, um modelo e uma função de custo. O bolor acha um bom
+equilíbrio sozinho, e um único botão muda o equilíbrio.
+
+## O que dá para fazer na página
+
+- **Pôr e tirar cidades** com um clique. O bolor se refaz em volta.
+- **Erguer barreiras** (uma serra, um lago, uma área proibida) arrastando
+  o mouse. A rede contorna.
+- **Mudar o apetite do bolor**: com pouco, ele mantém só o essencial; com
+  muito, abre atalhos e rotas de sobra.
+- **Abrir com as 20 capitais** nas suas latitudes e longitudes, ou
+  **sortear** um conjunto de cidades.
+- **Ler três números** que mudam ao vivo:
+  - **Extensão** — quanto a rede mede, comparada com a menor árvore que
+    liga as cidades em linha reta.
+  - **Desvio médio** — quanto o caminho de cidade a cidade, pela rede, é
+    mais longo que a linha reta.
+  - **Com rota alternativa** — que parte da rede pode ser cortada sem
+    isolar ninguém.
+
+## Como funciona
+
+O campo é uma malha fina de tubos (uns 1.500 nós e 4.500 tubos). Cada tubo
+tem uma condutividade `D` e um comprimento `L`.
+
+1. Uma cidade bombeia fluido e outra recebe. A pressão em cada nó sai da
+   conservação do fluido (lei de Kirchhoff), resolvida por gradiente
+   conjugado. Com as pressões, o fluxo em cada tubo é
+   `Q = D · (p_a − p_b) / L`.
+2. Cada tubo se adapta ao que carregou:
+   `dD/dt = f(|Q|) − D`, com `f(Q) = Q^γ / (1 + Q^γ)` e `γ = 1,8`.
+   Tubo que carrega fluxo engrossa. Tubo que não carrega afina e morre.
+3. Repete, 25 vezes por segundo.
+
+Nenhum tubo sabe onde estão as cidades. A rede aparece porque um tubo
+largo rouba fluxo do vizinho estreito (`γ > 1`) e porque o crescimento
+satura: quando há fluido de sobra, dois caminhos sobrevivem lado a lado, e
+a rede ganha uma rota reserva.
+
+**Uma diferença para o artigo, dita com clareza:** o artigo sorteia um par
+de cidades por passo. Aqui, a cada passo toda cidade troca com uma
+parceira sorteada, e o tubo cresce pela soma do que os pares carregaram.
+A lei de cada par é a do artigo; a soma faz um trecho que muitos pares
+dividem virar um tronco largo, e faz a largura do trecho de uma cidade
+não depender de quantas cidades há no mapa.
+
+O modelo está em [`src/mold.rs`](src/mold.rs), sem dependência nenhuma,
+com testes: o fluido se conserva em todo nó; duas cidades terminam com uma
+estrada só; mais apetite dá mais rede e mais rotas alternativas; uma
+barreira manda a estrada dar a volta; sozinho, o bolor murcha.
+
+## Limites, ditos com clareza
+
+- O terreno é plano e todo trecho custa o mesmo por quilômetro, salvo as
+  barreiras que você pinta. Relevo, rios e estradas que já existem não
+  entram.
+- As cidades pesam igual. Demanda por cidade (população, volume de
+  entregas) é o próximo passo natural.
+- A rede sai sobre uma malha, então os caminhos têm um leve zigue-zague.
+- É um método que acha um bom equilíbrio, não a rede ótima.
+- O mapa das capitais usa só latitude e longitude: não há litoral nem
+  fronteira desenhados, e o bolor não sabe o que é mar.
+- A página foi desenhada para tela de mesa. No celular ela aparece
+  inteira, reduzida.
+
+## Como rodar
+
+O Bolor é escrito em Rust com o [bunny-ui](https://github.com/thebunnylab/bunny_ui),
+um framework de interface que desenha a mesma tela no navegador (WebGL2),
+no macOS, no Windows, no Linux, no iOS e no Android.
+
+```bash
+cargo install bunny-cli
+bunny run -d web       # no navegador, em http://localhost:8080
+bunny run              # como app nativo neste computador
+bunny build web        # o site pronto para publicar, em build/web
+cargo test             # os testes do modelo
+```
+
+A demo publicada é a pasta `build/web` no GitHub Pages: um arquivo wasm de
+1,2 MB e a cola em JavaScript do framework. Não há servidor: o bolor vive
+no seu aparelho.
+
+## Onde está cada coisa
+
+| Arquivo | O que tem |
+|---|---|
+| [`src/mold.rs`](src/mold.rs) | O modelo, as medidas da rede e os testes |
+| [`src/lib.rs`](src/lib.rs) | A página: o campo vivo, as ferramentas e os números |
+| [`web/index.html`](web/index.html) | A página que hospeda o app no navegador |
+
+## Sobre o código
+
+Todo o código deste repositório foi escrito durante o Hack Brasil 2026. A
+única dependência direta é o `bunny-ui`, o framework de código aberto do
+próprio time, publicado no crates.io antes do hackathon.
+
+## Próximos passos
+
+- Peso por cidade: demanda real de cada ponto.
+- Terreno: custo por trecho a partir de relevo e de estradas existentes.
+- Importar pontos de uma planilha (clientes, lojas, centros de distribuição).
+- Exportar a rede para um arquivo de mapa.
+- App nativo para Android e iOS a partir do mesmo código.
+
+## Licença
+
+MIT — veja [`LICENSE`](LICENSE).
