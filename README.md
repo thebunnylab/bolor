@@ -111,12 +111,24 @@ um framework de interface que desenha a mesma tela no navegador (WebGL2),
 no macOS, no Windows, no Linux, no iOS e no Android.
 
 ```bash
-cargo install bunny-cli
+cargo install --git https://github.com/thebunnylab/bunny_ui bunny-cli
 bunny run -d web       # no navegador, em http://localhost:8080
 bunny run              # como app nativo neste computador
 bunny build web        # o site pronto para publicar, em build/web
 cargo test             # os testes do modelo
 ```
+
+O `Cargo.toml` fixa o bunny-ui no último commit da `main` dele, e a página
+usa o que há de mais novo no framework:
+
+- **`#[derive(Component)]`**: cada parte da página é uma struct com um
+  `body`, e o derive escreve a função que a cria e um método por campo.
+- **Campos como construtor**: `figure().name("Extensão").amount("1,24×")`,
+  sem tipo de builder e sem `.build()`.
+- **View model com `#[observable]`**: o modelo da página é uma struct
+  comum, com métodos em Rust simples; uma view que mostra um campo não
+  roda quando outro campo muda. O campo do bolor se repinta 25 vezes por
+  segundo e os números do painel só quando uma medição nova chega.
 
 A demo publicada é a pasta `build/web` no GitHub Pages: um arquivo wasm de
 1,2 MB e a cola em JavaScript do framework. Não há servidor: o bolor vive
@@ -126,15 +138,19 @@ no seu aparelho.
 
 | Arquivo | O que tem |
 |---|---|
-| [`src/mold.rs`](src/mold.rs) | O modelo, as medidas da rede e os testes |
-| [`src/lib.rs`](src/lib.rs) | A página: o campo vivo, as ferramentas e os números |
+| [`src/mold.rs`](src/mold.rs) | O modelo, as medidas da rede e os testes. Não depende do framework |
+| [`src/scene.rs`](src/scene.rs) | O bolor da página, os nomes das cidades e as ferramentas da mão |
+| [`src/model.rs`](src/model.rs) | O view model: o que a página mostra do bolor e os comandos |
+| [`src/field.rs`](src/field.rs) | A caixa que pinta o bolor e recebe o mouse |
+| [`src/views.rs`](src/views.rs) | Os componentes: a página, o painel e os cartões |
+| [`src/lib.rs`](src/lib.rs) | A raiz, que cria o view model |
 | [`web/index.html`](web/index.html) | A página que hospeda o app no navegador |
 
 ## Sobre o código
 
 Todo o código deste repositório foi escrito durante o Hack Brasil 2026. A
 única dependência direta é o `bunny-ui`, o framework de código aberto do
-próprio time, publicado no crates.io antes do hackathon.
+próprio time, que é público e entra aqui só como dependência.
 
 ## Próximos passos
 
