@@ -6,9 +6,9 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <!-- The page is a desk's: a field beside a panel. A phone lays it out
-         at that width and shows it whole, zoomed out. -->
-    <meta name="viewport" content="width=1280" />
+    <!-- The app lays itself out for the window it gets: a bench on a desk,
+         one column on a phone. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bolor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,7 +36,7 @@
          measure of a word once it has it. So the two families load first,
          and only then the app's scripts run, in their order. A slow font
          holds the page two and a half seconds at most. -->
-    <template id="boot"><script>window.BUNNY_WASM = "bolor.ef7f7ab45d.wasm"; window.BUNNY_RUST_MAIN = true;</script>
+    <template id="boot"><script>window.BUNNY_WASM = "bolor.1036133b39.wasm"; window.BUNNY_RUST_MAIN = true;</script>
     <script src="surface.c22bf5d90c.js"></script>
     <script src="glue_gl.d953832569.js"></script>
     <script src="glue.46c2df0880.js"></script></template>
