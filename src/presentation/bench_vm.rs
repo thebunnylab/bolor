@@ -8,7 +8,7 @@
 
 use bunny_ui::prelude::*;
 
-use super::strings;
+use super::strings::{self, Language, Word};
 use crate::application::culture::{self, BEATS, CAPITALS, Hunger, Tool};
 use crate::application::mold::Measure;
 
@@ -33,7 +33,11 @@ impl Layout {
     pub const COLUMN: f64 = 520.0;
 
     pub fn of(width: f64) -> Layout {
-        if width >= Layout::DESK { Layout::Desk } else { Layout::Phone }
+        if width >= Layout::DESK {
+            Layout::Desk
+        } else {
+            Layout::Phone
+        }
     }
 
     /// The side of the plate in the one column of a window this wide.
@@ -44,6 +48,8 @@ impl Layout {
 
 #[observable]
 pub struct BenchViewModel {
+    /// The language the page speaks.
+    pub language: Language,
     /// Which page the window has room for.
     pub layout: Layout,
     /// The side of the plate on a phone, in points.
@@ -73,9 +79,11 @@ pub struct BenchViewModel {
 
 #[observable]
 impl BenchViewModel {
-    pub fn new() -> Self {
+    /// The bench as it opens, in the reader's language.
+    pub fn new(language: Language) -> Self {
         let (nodes, tubes) = culture::read(|culture| culture.mesh());
         Self {
+            language,
             layout: Layout::Unknown,
             side: 0.0,
             about: false,
@@ -128,7 +136,11 @@ impl BenchViewModel {
     /// point in the plate's own units.
     pub fn hand(&mut self, x: f64, y: f64, press: bool) {
         let tool = self.tool;
-        let counts = culture::change(|culture| culture.hand(tool, x, y, press).then(|| (culture.mold.cities.len(), culture.salt())));
+        let counts = culture::change(|culture| {
+            culture
+                .hand(tool, x, y, press)
+                .then(|| (culture.mold.cities.len(), culture.salt()))
+        });
         if let Some((cities, salt)) = counts {
             self.cities = cities;
             self.salt = salt;
@@ -154,8 +166,14 @@ impl BenchViewModel {
 
     /// Reads the plate again: the network, the counts and the clock.
     pub fn survey(&mut self) {
-        let (measure, cities, salt, age) =
-            culture::read(|culture| (culture.mold.measure(), culture.mold.cities.len(), culture.salt(), culture.age / BEATS));
+        let (measure, cities, salt, age) = culture::read(|culture| {
+            (
+                culture.mold.measure(),
+                culture.mold.cities.len(),
+                culture.salt(),
+                culture.age / BEATS,
+            )
+        });
         self.measure = measure;
         self.cities = cities;
         self.salt = salt;
@@ -164,22 +182,27 @@ impl BenchViewModel {
 
     /// What the tool in hand does, said to the visitor.
     pub fn hint(&self) -> String {
-        strings::hint(self.tool).to_owned()
+        strings::of(self.language).hint(self.tool).to_owned()
     }
 
     /// What this hunger makes of the mold.
     pub fn mood(&self) -> String {
-        strings::mood(self.hunger).to_owned()
+        strings::of(self.language).mood(self.hunger).to_owned()
     }
 
     /// The second line of the plate's label.
     pub fn contents(&self) -> String {
-        strings::contents(self.cities, self.salt)
+        strings::of(self.language).contents(self.cities, self.salt)
     }
 
     /// The same, in the room a phone has.
     pub fn contents_short(&self) -> String {
-        strings::contents_short(self.cities, self.salt)
+        strings::of(self.language).contents_short(self.cities, self.salt)
+    }
+
+    /// The page changes to its other language.
+    pub fn speak(&mut self) {
+        self.language = self.language.other();
     }
 
     /// Opens or closes the story.
@@ -189,29 +212,40 @@ impl BenchViewModel {
 
     /// How long the mold has grown.
     pub fn clock(&self) -> String {
-        strings::clock(self.age)
+        strings::of(self.language).clock(self.age)
     }
 
     /// The size of the mesh.
     pub fn mesh(&self) -> String {
-        strings::mesh(self.nodes, self.tubes)
+        strings::of(self.language).mesh(self.nodes, self.tubes)
     }
 
     /// The network's length over the shortest tree's.
     pub fn tube(&self) -> String {
-        if self.cities >= 2 && self.measure.length > 0.0 { strings::times(self.measure.cost) } else { strings::NONE.to_owned() }
+        let words = strings::of(self.language);
+        if self.cities >= 2 && self.measure.length > 0.0 {
+            words.times(self.measure.cost)
+        } else {
+            words.get(Word::Nothing).to_owned()
+        }
     }
 
     /// The mean way between two cities over the straight line.
     pub fn detour(&self) -> String {
+        let words = strings::of(self.language);
         match self.measure.detour {
-            Some(detour) if self.cities >= 2 => strings::times(detour),
-            _ => strings::NONE.to_owned(),
+            Some(detour) if self.cities >= 2 => words.times(detour),
+            _ => words.get(Word::Nothing).to_owned(),
         }
     }
 
     /// The share of the network that can fall and leave no city alone.
     pub fn spare(&self) -> String {
-        if self.cities >= 2 && self.measure.length > 0.0 { strings::share(self.measure.spare) } else { strings::NONE.to_owned() }
+        let words = strings::of(self.language);
+        if self.cities >= 2 && self.measure.length > 0.0 {
+            words.share(self.measure.spare)
+        } else {
+            words.get(Word::Nothing).to_owned()
+        }
     }
 }

@@ -122,9 +122,15 @@ impl Mold {
         for row in 0..rows {
             for column in 0..columns {
                 let shift = if row % 2 == 1 { 0.5 } else { 0.0 };
-                let x = margin_x + (column as f64 + shift) * spacing + (mold.random() - 0.5) * spacing * 0.4;
+                let x = margin_x
+                    + (column as f64 + shift) * spacing
+                    + (mold.random() - 0.5) * spacing * 0.4;
                 let y = margin_y + row as f64 * row_height + (mold.random() - 0.5) * spacing * 0.4;
-                mold.nodes.push(Node { x, y, blocked: false });
+                mold.nodes.push(Node {
+                    x,
+                    y,
+                    blocked: false,
+                });
             }
         }
         let at = |row: usize, column: usize| row * columns + column;
@@ -135,7 +141,11 @@ impl Mold {
                 }
                 if row + 1 < rows {
                     mold.join(at(row, column), at(row + 1, column));
-                    let other = if row % 2 == 1 { column + 1 } else { column.wrapping_sub(1) };
+                    let other = if row % 2 == 1 {
+                        column + 1
+                    } else {
+                        column.wrapping_sub(1)
+                    };
                     if other < columns {
                         mold.join(at(row, column), at(row + 1, other));
                     }
@@ -152,8 +162,16 @@ impl Mold {
     }
 
     fn join(&mut self, a: usize, b: usize) {
-        let (dx, dy) = (self.nodes[a].x - self.nodes[b].x, self.nodes[a].y - self.nodes[b].y);
-        self.tubes.push(Tube { a, b, length: (dx * dx + dy * dy).sqrt() / self.spacing, d: 0.5 });
+        let (dx, dy) = (
+            self.nodes[a].x - self.nodes[b].x,
+            self.nodes[a].y - self.nodes[b].y,
+        );
+        self.tubes.push(Tube {
+            a,
+            b,
+            length: (dx * dx + dy * dy).sqrt() / self.spacing,
+            d: 0.5,
+        });
     }
 
     /// A number in `[0, 1)`: xorshift, so a seed gives the same mold on
@@ -207,7 +225,9 @@ impl Mold {
     pub fn paint(&mut self, x: f64, y: f64, radius: f64, blocked: bool) -> bool {
         let mut changed = false;
         for node in &mut self.nodes {
-            if (node.x - x).powi(2) + (node.y - y).powi(2) <= radius * radius && node.blocked != blocked {
+            if (node.x - x).powi(2) + (node.y - y).powi(2) <= radius * radius
+                && node.blocked != blocked
+            {
                 node.blocked = blocked;
                 changed = true;
             }
@@ -242,8 +262,14 @@ impl Mold {
     fn solve(&mut self, source: usize, takers: &[usize]) -> bool {
         let count = self.nodes.len();
         let reached = self.reach(source);
-        let sinks: Vec<usize> = takers.iter().copied().filter(|city| *city != source && reached[*city]).collect();
-        let Some(&ground) = sinks.first() else { return false };
+        let sinks: Vec<usize> = takers
+            .iter()
+            .copied()
+            .filter(|city| *city != source && reached[*city])
+            .collect();
+        let Some(&ground) = sinks.first() else {
+            return false;
+        };
 
         let mut weight = vec![0.0; self.tubes.len()];
         let mut diagonal = vec![0.0; count];
@@ -280,7 +306,11 @@ impl Mold {
         let mut residual = rhs.clone();
         let precondition = |r: &[f64], z: &mut [f64]| {
             for (index, value) in z.iter_mut().enumerate() {
-                *value = if diagonal[index] > 0.0 && index != ground { r[index] / diagonal[index] } else { 0.0 };
+                *value = if diagonal[index] > 0.0 && index != ground {
+                    r[index] / diagonal[index]
+                } else {
+                    0.0
+                };
             }
         };
         let mut z = vec![0.0; count];
@@ -318,7 +348,11 @@ impl Mold {
 
     /// The flux in a tube for the pressures of the last solve.
     fn flux(&self, tube: &Tube) -> f64 {
-        if self.open(tube) { tube.d * (self.pressure[tube.a] - self.pressure[tube.b]) / tube.length } else { 0.0 }
+        if self.open(tube) {
+            tube.d * (self.pressure[tube.a] - self.pressure[tube.b]) / tube.length
+        } else {
+            0.0
+        }
     }
 
     /// One step of the mold's life: every city trades with a partner,
@@ -392,7 +426,12 @@ impl Mold {
         joined[0] = true;
         let mut total = 0.0;
         for _ in 1..cities.len() {
-            let Some(next) = (0..cities.len()).filter(|city| !joined[*city]).min_by(|a, b| near[*a].total_cmp(&near[*b])) else { break };
+            let Some(next) = (0..cities.len())
+                .filter(|city| !joined[*city])
+                .min_by(|a, b| near[*a].total_cmp(&near[*b]))
+            else {
+                break;
+            };
             total += near[next];
             joined[next] = true;
             for city in 0..cities.len() {
@@ -476,10 +515,21 @@ impl Mold {
 
     /// Measures the network as it is now.
     pub fn measure(&self) -> Measure {
-        let length: f64 = self.tubes.iter().filter(|tube| self.shown(tube)).map(|tube| tube.length).sum();
+        let length: f64 = self
+            .tubes
+            .iter()
+            .filter(|tube| self.shown(tube))
+            .map(|tube| tube.length)
+            .sum();
         let tree = self.spanning_tree();
         let bridge = self.bridges();
-        let spare: f64 = self.tubes.iter().enumerate().filter(|(index, tube)| self.shown(tube) && !bridge[*index]).map(|(_, tube)| tube.length).sum();
+        let spare: f64 = self
+            .tubes
+            .iter()
+            .enumerate()
+            .filter(|(index, tube)| self.shown(tube) && !bridge[*index])
+            .map(|(_, tube)| tube.length)
+            .sum();
 
         let mut ratios = 0.0;
         let mut pairs = 0usize;

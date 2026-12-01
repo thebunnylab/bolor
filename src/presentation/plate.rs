@@ -45,13 +45,26 @@ impl Fit {
         // the longest marks reach twelve units past the ring's own line
         let whole = SIDE + 8.0;
         let scale = (size.width.min(size.height) / whole).max(0.01);
-        Fit { scale, left: (size.width - SIDE * scale) * 0.5, top: (size.height - SIDE * scale) * 0.5 }
+        Fit {
+            scale,
+            left: (size.width - SIDE * scale) * 0.5,
+            top: (size.height - SIDE * scale) * 0.5,
+        }
     }
 
     fn rect(self, x: f64, y: f64, half_width: f64, half_height: f64) -> Rect {
         let (x, y) = (self.left + x * self.scale, self.top + y * self.scale);
         let (half_width, half_height) = (half_width * self.scale, half_height * self.scale);
-        Rect { origin: Point { x: x - half_width, y: y - half_height }, size: Size { width: half_width * 2.0, height: half_height * 2.0 } }
+        Rect {
+            origin: Point {
+                x: x - half_width,
+                y: y - half_height,
+            },
+            size: Size {
+                width: half_width * 2.0,
+                height: half_height * 2.0,
+            },
+        }
     }
 
     fn dot(self, painter: &mut Painter, x: f64, y: f64, radius: f64, color: Color) {
@@ -66,7 +79,10 @@ impl Fit {
 
     /// A point of the box, in the plate's own units.
     fn inward(self, at: Point) -> (f64, f64) {
-        ((at.x - self.left) / self.scale, (at.y - self.top) / self.scale)
+        (
+            (at.x - self.left) / self.scale,
+            (at.y - self.top) / self.scale,
+        )
     }
 }
 
@@ -86,7 +102,8 @@ fn vein(d: f64, breath: f64) -> Color {
 /// A number in `[0, 1)` that a node keeps: where its salt grains fall,
 /// where its flow mark starts.
 fn chance(node: usize, salt: u32) -> f64 {
-    let mut seed = (node as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ u64::from(salt).wrapping_mul(0xD1B5_4A32_D192_ED03);
+    let mut seed = (node as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15)
+        ^ u64::from(salt).wrapping_mul(0xD1B5_4A32_D192_ED03);
     seed ^= seed >> 29;
     seed = seed.wrapping_mul(0xBF58_476D_1CE4_E5B9);
     seed ^= seed >> 32;
@@ -102,14 +119,26 @@ impl Plate {
         fit.ring(painter, RING, LINE, 2.0);
         for step in 0..180 {
             let turn = f64::from(step) / 180.0 * std::f64::consts::TAU;
-            fit.dot(painter, centre + turn.cos() * DOTTED, centre + turn.sin() * DOTTED, 0.7, LINE_2);
+            fit.dot(
+                painter,
+                centre + turn.cos() * DOTTED,
+                centre + turn.sin() * DOTTED,
+                0.7,
+                LINE_2,
+            );
         }
         for mark in 0..72 {
             let turn = f64::from(mark) / 72.0 * std::f64::consts::TAU;
             let reach = if mark % 6 == 0 { 12.0 } else { 6.0 };
             let mut along = 0.0;
             while along <= reach {
-                fit.dot(painter, centre + turn.cos() * (MARK + along), centre + turn.sin() * (MARK + along), 0.6, LINE_2);
+                fit.dot(
+                    painter,
+                    centre + turn.cos() * (MARK + along),
+                    centre + turn.sin() * (MARK + along),
+                    0.6,
+                    LINE_2,
+                );
                 along += 1.5;
             }
         }
@@ -117,10 +146,25 @@ impl Plate {
 
     /// Salt on a node: a pale patch and three grains.
     fn salt(fit: Fit, painter: &mut Painter, index: usize, node: &Node) {
-        fit.dot(painter, node.x, node.y, SPACING * 0.62, Color::rgba(255, 255, 255, 26));
+        fit.dot(
+            painter,
+            node.x,
+            node.y,
+            SPACING * 0.62,
+            Color::rgba(255, 255, 255, 26),
+        );
         for grain in 0..3 {
-            let (dx, dy) = (chance(index, grain * 2) - 0.5, chance(index, grain * 2 + 1) - 0.5);
-            fit.dot(painter, node.x + dx * SPACING * 0.9, node.y + dy * SPACING * 0.9, 1.5, Color::rgba(255, 255, 255, 200));
+            let (dx, dy) = (
+                chance(index, grain * 2) - 0.5,
+                chance(index, grain * 2 + 1) - 0.5,
+            );
+            fit.dot(
+                painter,
+                node.x + dx * SPACING * 0.9,
+                node.y + dy * SPACING * 0.9,
+                1.5,
+                Color::rgba(255, 255, 255, 200),
+            );
         }
     }
 }
@@ -160,12 +204,24 @@ impl CustomElement for Plate {
                 let (a, b) = (mold.nodes[tube.a], mold.nodes[tube.b]);
                 let (radius, color) = (width(tube.d) * bold, vein(tube.d, breath));
                 for along in [0.25, 0.5, 0.75] {
-                    fit.dot(painter, a.x + (b.x - a.x) * along, a.y + (b.y - a.y) * along, radius, color);
+                    fit.dot(
+                        painter,
+                        a.x + (b.x - a.x) * along,
+                        a.y + (b.y - a.y) * along,
+                        radius,
+                        color,
+                    );
                 }
                 // a trunk shows its flow: a pale mark that runs its length
                 if tube.d >= 1.0 {
                     let along = (seconds / 1.1 + chance(index, 7)).fract();
-                    fit.dot(painter, a.x + (b.x - a.x) * along, a.y + (b.y - a.y) * along, 1.1, Color::rgba(255, 246, 194, 230));
+                    fit.dot(
+                        painter,
+                        a.x + (b.x - a.x) * along,
+                        a.y + (b.y - a.y) * along,
+                        1.1,
+                        Color::rgba(255, 246, 194, 230),
+                    );
                 }
             }
             for (node, d) in mold.nodes.iter().zip(&widest) {
@@ -175,7 +231,11 @@ impl CustomElement for Plate {
             }
             // oat flakes: cream, with a dark edge that lifts them off the mold
             // a flake is 18 by 12 on the bench, and 24 by 16 points on a phone
-            let (wide, tall) = if self.small { (12.0 / fit.scale, 8.0 / fit.scale) } else { (9.0, 6.0) };
+            let (wide, tall) = if self.small {
+                (12.0 / fit.scale, 8.0 / fit.scale)
+            } else {
+                (9.0, 6.0)
+            };
             for city in &mold.cities {
                 let node = mold.nodes[*city];
                 painter.fill_ellipse(fit.rect(node.x, node.y, wide * 1.22, tall * 1.3), AGAR);
@@ -190,7 +250,10 @@ impl CustomElement for Plate {
             font.family = bunny_ui::text_engine::Family::named("JetBrains Mono");
             for (city, name) in &culture.names {
                 let node = mold.nodes[*city];
-                let at = Point { x: fit.left + (node.x + 13.0) * fit.scale, y: fit.top + (node.y - 20.0) * fit.scale };
+                let at = Point {
+                    x: fit.left + (node.x + 13.0) * fit.scale,
+                    y: fit.top + (node.y - 20.0) * fit.scale,
+                };
                 painter.text_in(at, *name, CREAM, font);
             }
         });
@@ -199,7 +262,9 @@ impl CustomElement for Plate {
     fn event(&self, event: &ElementEvent, ctx: &EventCtx) -> Response {
         let (at, press) = match event {
             ElementEvent::PointerDown { at, .. } => (*at, true),
-            ElementEvent::PointerMoved { at, pressed: true, .. } => (*at, false),
+            ElementEvent::PointerMoved {
+                at, pressed: true, ..
+            } => (*at, false),
             _ => return Response::ignored(),
         };
         let (x, y) = Fit::new(ctx.size()).inward(at);

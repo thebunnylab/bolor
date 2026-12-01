@@ -144,8 +144,8 @@ no seu aparelho.
 
 ## Onde está cada coisa
 
-O código está em inglês. Os textos que o visitante lê estão em português,
-num arquivo só.
+O código está em inglês. Os textos que o visitante lê estão em português
+e em inglês, num arquivo só.
 
 | Arquivo | O que tem |
 |---|---|
@@ -156,7 +156,7 @@ num arquivo só.
 | [`src/presentation/bench_vm.rs`](src/presentation/bench_vm.rs) | O view model (`#[observable]`): o que a página mostra e os comandos |
 | [`src/presentation/plate.rs`](src/presentation/plate.rs) | A placa de Petri: pinta o vidro, o bolor, a aveia e o sal, e recebe o toque |
 | [`src/presentation/ground.rs`](src/presentation/ground.rs) | O fundo da página, que também mede a janela |
-| [`src/presentation/strings.rs`](src/presentation/strings.rs) | Todos os textos da página e o jeito de escrever números, com testes |
+| [`src/presentation/strings.rs`](src/presentation/strings.rs) | Todos os textos da página, em português e em inglês, e o jeito de cada idioma escrever números, com testes |
 | [`src/lib.rs`](src/lib.rs) | A raiz: cria o view model e entrega à página |
 | [`web/index.html`](web/index.html) | A página que hospeda o app no navegador; carrega as fontes antes do app |
 | [`design/DESIGN.md`](design/DESIGN.md) | A direção de design: cores, tipografia, a placa, os textos, mesa e celular |
@@ -177,6 +177,19 @@ composição que cabe:
 As duas usam os mesmos componentes: `dish(vm).small(true)`,
 `tool_key(vm, Tool::Oat).small(true)`. A placa pequena tira os nomes das
 cidades, aumenta os flocos e engrossa as veias.
+
+## Português e inglês
+
+A página abre no idioma que o visitante pediu ao sistema dele: inglês se
+o inglês vem antes na lista do navegador, português nos outros casos. A
+tecla **PT / EN** no topo troca na hora.
+
+Os textos usam o `catalog` do bunny-ui: uma chave por texto e uma tabela
+por idioma, escolhida pelo `Locale`. Uma macro escreve as chaves e as
+duas tabelas a partir de uma lista só, então um texto e a tradução dele
+não se desencontram, e um teste garante que nenhum está vazio. Os números
+seguem o idioma: `1,32×` e `1.118 nós` em português, `1.32×` e
+`1,118 nodes` em inglês.
 
 ## Do desenho ao código
 

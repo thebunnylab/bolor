@@ -9,8 +9,8 @@
 //! | [`application`] | The experiment: the mold's model and the culture on the plate. No views. |
 //! | [`presentation`] | The page: views, their view model, the plate's picture, and the words. |
 //!
-//! The code is in English. The words a visitor reads are Portuguese, and
-//! they live in one file: [`presentation::strings`].
+//! The code is in English. The words a visitor reads are Portuguese or
+//! English, and they live in one file: [`presentation::strings`].
 
 #![forbid(unsafe_code)]
 
@@ -26,7 +26,9 @@ pub struct Root;
 
 impl View for Root {
     fn body(self) -> impl View {
-        let vm = view_model(presentation::bench_vm::BenchViewModel::new);
+        // the page opens in the language the reader asked their system for
+        let language = presentation::strings::Language::of(&environment::<Locale>());
+        let vm = view_model(move || presentation::bench_vm::BenchViewModel::new(language));
         presentation::bench::page(vm)
     }
 }

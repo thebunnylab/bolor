@@ -26,7 +26,13 @@ pub struct Ground;
 impl CustomElement for Ground {
     fn paint(&self, ctx: &PaintCtx, painter: &mut Painter) {
         let size = ctx.size();
-        painter.fill(Rect { origin: Point::ZERO, size }, AGAR);
+        painter.fill(
+            Rect {
+                origin: Point::ZERO,
+                size,
+            },
+            AGAR,
+        );
         WINDOW.with(|window| window.set(size));
     }
 

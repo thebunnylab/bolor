@@ -101,7 +101,11 @@ pub struct Culture {
 
 impl Culture {
     fn new() -> Culture {
-        let mut culture = Culture { mold: Mold::new(SIDE, SIDE, SPACING, 2026), names: Vec::new(), age: 0 };
+        let mut culture = Culture {
+            mold: Mold::new(SIDE, SIDE, SPACING, 2026),
+            names: Vec::new(),
+            age: 0,
+        };
         culture.capitals();
         culture
     }
@@ -160,8 +164,14 @@ impl Culture {
         };
         while self.mold.cities.len() < 11 {
             // a point of the disc, even over its area
-            let (turn, reach) = (random() * std::f64::consts::TAU, random().sqrt() * (AGAR - 36.0));
-            let (x, y) = (SIDE * 0.5 + turn.cos() * reach, SIDE * 0.5 + turn.sin() * reach);
+            let (turn, reach) = (
+                random() * std::f64::consts::TAU,
+                random().sqrt() * (AGAR - 36.0),
+            );
+            let (x, y) = (
+                SIDE * 0.5 + turn.cos() * reach,
+                SIDE * 0.5 + turn.sin() * reach,
+            );
             let far = self.mold.cities.iter().all(|city| {
                 let node = self.mold.nodes[*city];
                 (node.x - x).powi(2) + (node.y - y).powi(2) > 100.0 * 100.0
@@ -175,7 +185,11 @@ impl Culture {
 
     /// How many grains of salt lie on the agar.
     pub fn salt(&self) -> usize {
-        self.mold.nodes.iter().filter(|node| node.blocked && on_agar(node)).count()
+        self.mold
+            .nodes
+            .iter()
+            .filter(|node| node.blocked && on_agar(node))
+            .count()
     }
 
     /// The nodes and the tubes of the agar.
@@ -183,7 +197,11 @@ impl Culture {
         let nodes = &self.mold.nodes;
         (
             nodes.iter().filter(|node| on_agar(node)).count(),
-            self.mold.tubes.iter().filter(|tube| on_agar(&nodes[tube.a]) && on_agar(&nodes[tube.b])).count(),
+            self.mold
+                .tubes
+                .iter()
+                .filter(|tube| on_agar(&nodes[tube.a]) && on_agar(&nodes[tube.b]))
+                .count(),
         )
     }
 
@@ -198,7 +216,9 @@ impl Culture {
             Tool::Scraper => {
                 let before = self.mold.cities.len();
                 let nodes = &self.mold.nodes;
-                self.mold.cities.retain(|city| (nodes[*city].x - x).powi(2) + (nodes[*city].y - y).powi(2) > 22.0 * 22.0);
+                self.mold.cities.retain(|city| {
+                    (nodes[*city].x - x).powi(2) + (nodes[*city].y - y).powi(2) > 22.0 * 22.0
+                });
                 let scraped = self.mold.cities.len() != before;
                 let lifted = self.mold.paint(x, y, 22.0, false);
                 self.seal();

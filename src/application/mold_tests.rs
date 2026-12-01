@@ -26,7 +26,11 @@ fn the_fluid_is_conserved() {
             .iter()
             .map(|&(tube, _)| {
                 let tube = mold.tubes[tube];
-                if tube.a == node { mold.flux(&tube) } else { -mold.flux(&tube) }
+                if tube.a == node {
+                    mold.flux(&tube)
+                } else {
+                    -mold.flux(&tube)
+                }
             })
             .sum();
         let expected = if node == source {
@@ -36,7 +40,10 @@ fn the_fluid_is_conserved() {
         } else {
             0.0
         };
-        assert!((out - expected).abs() < 1e-3, "node {node}: {out} for {expected}");
+        assert!(
+            (out - expected).abs() < 1e-3,
+            "node {node}: {out} for {expected}"
+        );
     }
 }
 
@@ -45,9 +52,20 @@ fn two_cities_end_with_one_road_between_them() {
     let mold = grown(&[(40.0, 150.0), (360.0, 150.0)], 1.0, 600);
     let measure = mold.measure();
     let detour = measure.detour.expect("the cities are joined");
-    assert!(detour < 1.2, "the road is close to the straight line: {detour}");
-    assert!(measure.cost < 1.25, "and nothing else is left: {}", measure.cost);
-    assert!(measure.spare < 0.2, "one road has no second way: {}", measure.spare);
+    assert!(
+        detour < 1.2,
+        "the road is close to the straight line: {detour}"
+    );
+    assert!(
+        measure.cost < 1.25,
+        "and nothing else is left: {}",
+        measure.cost
+    );
+    assert!(
+        measure.spare < 0.2,
+        "one road has no second way: {}",
+        measure.spare
+    );
 }
 
 #[test]
@@ -55,9 +73,22 @@ fn a_hungry_mold_keeps_second_routes() {
     let cities = [(60.0, 240.0), (340.0, 240.0), (200.0, 50.0), (200.0, 180.0)];
     let lean = grown(&cities, 0.3, 900).measure();
     let hungry = grown(&cities, 4.0, 900).measure();
-    assert!(lean.detour.is_some() && hungry.detour.is_some(), "both join the cities");
-    assert!(hungry.spare > lean.spare, "more appetite, more ways around: {} against {}", hungry.spare, lean.spare);
-    assert!(hungry.length > lean.length, "and more network: {} against {}", hungry.length, lean.length);
+    assert!(
+        lean.detour.is_some() && hungry.detour.is_some(),
+        "both join the cities"
+    );
+    assert!(
+        hungry.spare > lean.spare,
+        "more appetite, more ways around: {} against {}",
+        hungry.spare,
+        lean.spare
+    );
+    assert!(
+        hungry.length > lean.length,
+        "and more network: {} against {}",
+        hungry.length,
+        lean.length
+    );
 }
 
 #[test]
@@ -73,7 +104,12 @@ fn a_barrier_sends_the_road_around() {
     let measure = mold.measure();
     let detour = measure.detour.expect("the road goes around the wall");
     assert!(detour > 1.15, "around is longer than through: {detour}");
-    assert!(mold.tubes.iter().filter(|tube| tube.d >= SHOWN).all(|tube| !mold.nodes[tube.a].blocked && !mold.nodes[tube.b].blocked));
+    assert!(
+        mold.tubes
+            .iter()
+            .filter(|tube| tube.d >= SHOWN)
+            .all(|tube| !mold.nodes[tube.a].blocked && !mold.nodes[tube.b].blocked)
+    );
 }
 
 #[test]
