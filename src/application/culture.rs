@@ -1,4 +1,4 @@
-//! The scene: the one mold of the page, on its plate.
+//! The culture: the one mold of the page, on its plate.
 //!
 //! The mold is some thousands of tubes, and it changes twenty-five times
 //! a second. It lives here, in one place of the thread, and not in the
@@ -11,7 +11,7 @@
 
 use std::cell::{Cell, RefCell};
 
-use crate::mold::{Mold, Node};
+use super::mold::{Mold, Node};
 
 /// The square the mesh covers, in the plate's own units. The page scales
 /// it to the box it is given.
@@ -64,12 +64,34 @@ pub enum Tool {
     Scraper,
 }
 
+/// How hungry the mold is: the one dial of the experiment.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Hunger {
+    /// Starved: the least tube that joins every city.
+    Lean,
+    #[default]
+    Fair,
+    /// A feast: shortcuts everywhere.
+    Greedy,
+}
+
+impl Hunger {
+    /// The fluid a city sends to its partner on a step.
+    pub fn appetite(self) -> f64 {
+        match self {
+            Hunger::Lean => 0.35,
+            Hunger::Fair => 1.2,
+            Hunger::Greedy => 4.0,
+        }
+    }
+}
+
 /// Whether a node is on the agar, or past the glass.
 pub fn on_agar(node: &Node) -> bool {
     (node.x - SIDE * 0.5).powi(2) + (node.y - SIDE * 0.5).powi(2) <= AGAR * AGAR
 }
 
-pub struct Scene {
+pub struct Culture {
     pub mold: Mold,
     /// The cities that have a name, by their node.
     pub names: Vec<(usize, &'static str)>,
@@ -77,11 +99,11 @@ pub struct Scene {
     pub age: u32,
 }
 
-impl Scene {
-    fn new() -> Scene {
-        let mut scene = Scene { mold: Mold::new(SIDE, SIDE, SPACING, 2026), names: Vec::new(), age: 0 };
-        scene.capitals();
-        scene
+impl Culture {
+    fn new() -> Culture {
+        let mut culture = Culture { mold: Mold::new(SIDE, SIDE, SPACING, 2026), names: Vec::new(), age: 0 };
+        culture.capitals();
+        culture
     }
 
     /// Closes the plate: every node past the glass is a barrier.
@@ -167,7 +189,7 @@ impl Scene {
 
     /// The hand on the plate, at a point in the plate's own units.
     /// `press` is the first touch of a stroke; the rest of the stroke
-    /// only paints. `true` when the scene changed.
+    /// only paints. `true` when the culture changed.
     pub fn hand(&mut self, tool: Tool, x: f64, y: f64, press: bool) -> bool {
         let changed = match tool {
             Tool::Oat if press => self.drop_oat(x, y),
@@ -217,20 +239,20 @@ impl Scene {
 }
 
 thread_local! {
-    static SCENE: RefCell<Scene> = RefCell::new(Scene::new());
+    static CULTURE: RefCell<Culture> = RefCell::new(Culture::new());
     /// The beats left before the mold rests.
     static AWAKE_FOR: Cell<u32> = const { Cell::new(AWAKE) };
 }
 
-/// Reads the scene.
-pub fn read<R>(f: impl FnOnce(&Scene) -> R) -> R {
-    SCENE.with(|scene| f(&scene.borrow()))
+/// Reads the culture.
+pub fn read<R>(f: impl FnOnce(&Culture) -> R) -> R {
+    CULTURE.with(|culture| f(&culture.borrow()))
 }
 
-/// Changes the scene, and wakes the mold: a change is a touch.
-pub fn change<R>(f: impl FnOnce(&mut Scene) -> R) -> R {
+/// Changes the culture, and wakes the mold: a change is a touch.
+pub fn change<R>(f: impl FnOnce(&mut Culture) -> R) -> R {
     AWAKE_FOR.with(|left| left.set(AWAKE));
-    SCENE.with(|scene| f(&mut scene.borrow_mut()))
+    CULTURE.with(|culture| f(&mut culture.borrow_mut()))
 }
 
 /// One beat of the mold's life with this appetite. `false` when the mold
@@ -241,16 +263,16 @@ pub fn beat(appetite: f64) -> bool {
         return false;
     }
     AWAKE_FOR.with(|awake| awake.set(left - 1));
-    SCENE.with(|scene| {
-        let scene = &mut *scene.borrow_mut();
-        if (scene.mold.appetite - appetite).abs() > 1e-9 {
+    CULTURE.with(|culture| {
+        let culture = &mut *culture.borrow_mut();
+        if (culture.mold.appetite - appetite).abs() > 1e-9 {
             // a new appetite is a new mold: it grows again from the start
-            scene.mold.appetite = appetite;
-            scene.regrow();
+            culture.mold.appetite = appetite;
+            culture.regrow();
             AWAKE_FOR.with(|awake| awake.set(AWAKE));
         }
-        scene.mold.step(0.16);
-        scene.age += 1;
+        culture.mold.step(0.16);
+        culture.age += 1;
     });
     true
 }

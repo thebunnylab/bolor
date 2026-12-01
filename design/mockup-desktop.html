@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolor — desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#0B0F0A}
+a{color:#F5D90A}a:hover{color:#FFF1A0}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes breathe{0%,100%{opacity:.92}50%{opacity:.62}}
+@keyframes throb{0%,100%{r:14}50%{r:22}}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) translateY(-3px)}}
+.flow{animation:flow 1.1s linear infinite}
+.vein{animation:breathe 3.4s ease-in-out infinite}
+.halo{animation:throb 2.6s ease-in-out infinite}
+.sticker{animation:wobble 5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.flow,.vein,.halo,.sticker{animation:none}}
+</style>
+</head>
+<body>
+<!-- Snapshot estático do mockup (fome: Média, ferramenta: Aveia). Fonte editável: o canvas de design. -->
+<div style="width: 100%; min-height: 1000px; box-sizing: border-box; background: #0B0F0A; color: #EFE6CC; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 28px 32px 36px">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA48E; border-bottom: 1px dashed #2A3326; padding-bottom: 14px">
+<span>Espécime nº 07 · <em style="font-style: italic; text-transform: none; color: #EFE6CC">Physarum polycephalum</em></span>
+<span>Hack Brasil 2026 · Trilha 07 · Logística &amp; automação</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<section style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 12px">
+<h1 style="margin: 0; font-size: 148px; line-height: 0.82; font-weight: 800; letter-spacing: -0.06em; color: #F5D90A; font-variation-settings: 'opsz' 96">bo<br>lor</h1>
+<p style="margin: 0; font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: #EFE6CC">O melhor planejador de rotas não tem cérebro.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #B9C0AC; max-width: 340px">Solte suas cidades na placa. O bolor cresce entre elas, engorda os caminhos que valem a pena e deixa o resto morrer de fome. O que sobra é a sua malha.</p>
+<div class="sticker" style="align-self: flex-start; background: #F5D90A; color: #0B0F0A; padding: 14px 18px; font-weight: 800; font-size: 20px; line-height: 1.05; letter-spacing: -0.01em; border-radius: 4px 18px 6px 22px; transform: rotate(-4deg); max-width: 220px">nenhum neurônio<br>foi usado nesta<br>rota.</div>
+<p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA48E; max-width: 320px">Em 2010, com flocos de aveia num mapa, ele redesenhou a ferrovia de Tóquio. Tão boa quanto a de verdade. Agora é o seu mapa.<br><br>Tero et al., <em>Science</em> 327, 439–442 (2010).</p>
+</section>
+
+<section style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="position: relative; width: 100%; max-width: 720px; aspect-ratio: 1 / 1">
+<svg viewBox="0 0 700 700" role="img" aria-label="Placa de Petri com o bolor ligando as capitais do Brasil" style="width: 100%; height: 100%; display: block">
+<defs>
+<pattern id="salt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+<rect width="3" height="8" fill="#FFFFFF"></rect>
+</pattern>
+<clipPath id="dish"><circle cx="350" cy="350" r="326"></circle></clipPath>
+</defs>
+<circle cx="350" cy="350" r="346" fill="none" stroke="#2A3326" stroke-width="2"></circle>
+<circle cx="350" cy="350" r="336" fill="none" stroke="#3B4734" stroke-width="1" stroke-dasharray="2 9"></circle>
+<circle cx="350" cy="350" r="326" fill="#111810"></circle>
+<g clip-path="url(#dish)">
+
+<path d="M153 57 Q140 71 150 87" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M499 86 Q489 95 445 115" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M390 266 Q378 252 376 311" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M322 248 Q331 234 340 235" fill="none" stroke="#5E6B2A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M209 623 Q200 633 190 606" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M551 373 Q541 361 578 355" fill="none" stroke="#5E6B2A" stroke-width="1.1" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M507 393 Q512 385 481 329" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M352 391 Q365 381 382 420" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M365 396 Q370 401 376 380" fill="none" stroke="#5E6B2A" stroke-width="1.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M364 392 Q378 390 405 409" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M52 274 Q63 281 41 322" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M407 608 Q408 618 404 551" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M419 544 Q432 550 384 506" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M289 162 Q290 174 303 178" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M566 504 Q561 503 604 520" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M251 453 Q257 463 261 489" fill="none" stroke="#5E6B2A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M302 634 Q303 628 270 635" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M187 323 Q186 334 147 338" fill="none" stroke="#5E6B2A" stroke-width="1.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M652 614 Q638 619 672 645" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M480 351 Q492 364 544 361" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M577 365 Q590 368 616 411" fill="none" stroke="#5E6B2A" stroke-width="0.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M568 349 Q572 360 538 320" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M67 103 Q75 94 83 37" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M429 92 Q433 83 444 131" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M619 295 Q627 298 646 348" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M181 584 Q191 571 216 609" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M515 397 Q509 409 583 393" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M136 132 Q126 141 172 150" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M605 378 Q619 388 621 333" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M150 516 Q165 509 114 548" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M253 49 Q258 44 254 17" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M389 431 Q402 434 411 397" fill="none" stroke="#5E6B2A" stroke-width="0.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M268 63 Q271 65 199 64" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M291 284 Q296 283 302 301" fill="none" stroke="#5E6B2A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M393 160 Q398 149 346 200" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M111 491 Q103 484 93 442" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M437 488 Q445 501 488 464" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M636 543 Q647 558 657 568" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M194 327 Q208 316 172 284" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M203 311 Q195 323 183 335" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M525 305 Q512 298 484 350" fill="none" stroke="#5E6B2A" stroke-width="1.1" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M569 300 Q580 293 549 263" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M437 101 Q435 109 480 125" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M90 350 Q77 343 123 362" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M349 343 Q340 357 351 370" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M541 627 Q553 636 487 661" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M498 188 Q505 180 481 240" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M95 646 Q82 642 58 686" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M309 443 Q307 456 281 463" fill="none" stroke="#5E6B2A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M651 506 Q661 506 627 487" fill="none" stroke="#5E6B2A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M603 434 Q613 424 593 460" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M339 286 Q334 295 281 280" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M258 308 Q265 316 240 295" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M344 120 Q342 122 315 101" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M87 275 Q84 288 109 249" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M604 442 Q603 441 593 395" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M222 601 Q216 600 238 615" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M252 435 Q255 426 211 398" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M422 169 Q428 165 362 158" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M409 599 Q395 603 476 598" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M358 596 Q351 600 332 627" fill="none" stroke="#5E6B2A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M216 586 Q207 591 276 607" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M623 342 Q608 352 640 329" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M632 214 Q623 209 680 201" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M127 537 Q132 526 164 487" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M474 463 Q485 473 486 418" fill="none" stroke="#5E6B2A" stroke-width="0.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M91 359 Q96 357 73 386" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M652 211 Q667 218 686 158" fill="none" stroke="#5E6B2A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M370 486 Q383 488 374 457" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M288 530 Q287 522 313 473" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M410 421 Q414 414 461 432" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M317 456 Q329 450 307 481" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M328 533 Q313 535 279 529" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M43 604 Q33 616 67 552" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M492 227 Q488 222 541 199" fill="none" stroke="#5E6B2A" stroke-width="1.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M247 612 Q247 604 220 631" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M186 452 Q178 456 156 445" fill="none" stroke="#5E6B2A" stroke-width="0.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M548 154 Q561 163 556 125" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M648 409 Q657 408 611 437" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M207 584 Q221 574 178 588" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M94 191 Q104 178 157 199" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M369 578 Q361 585 349 584" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M275 154 Q267 140 279 122" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M464 58 Q467 43 428 29" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M514 646 Q507 634 503 670" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M425 534 Q439 545 374 503" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M421 354 Q407 356 475 324" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M120 447 Q120 459 86 450" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M324 640 Q335 653 267 657" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M401 241 Q390 235 436 258" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M148 515 Q145 504 201 479" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M209 523 Q208 538 170 547" fill="none" stroke="#5E6B2A" stroke-width="2.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M619 127 Q627 129 588 106" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M424 448 Q415 461 420 424" fill="none" stroke="#5E6B2A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M451 313 Q439 326 479 322" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M562 426 Q561 421 582 416" fill="none" stroke="#5E6B2A" stroke-width="0.8" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M261 54 Q261 43 316 54" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M560 327 Q551 333 526 299" fill="none" stroke="#5E6B2A" stroke-width="1.3" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M324 619 Q330 630 343 636" fill="none" stroke="#5E6B2A" stroke-width="0.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M206 625 Q218 626 157 628" fill="none" stroke="#5E6B2A" stroke-width="1.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M405 55 Q409 64 465 66" fill="none" stroke="#5E6B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M64 242 Q64 234 40 287" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M260 259 Q262 246 274 283" fill="none" stroke="#5E6B2A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M586 591 Q599 601 634 562" fill="none" stroke="#5E6B2A" stroke-width="0.9" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M160 658 Q151 670 126 710" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M604 607 Q603 616 607 576" fill="none" stroke="#5E6B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M443 384 Q436 390 419 387" fill="none" stroke="#5E6B2A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M511 627 Q517 635 468 607" fill="none" stroke="#5E6B2A" stroke-width="1.0" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M82 249 Q73 237 54 287" fill="none" stroke="#5E6B2A" stroke-width="1.7" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M458 593 Q446 602 457 647" fill="none" stroke="#5E6B2A" stroke-width="0.6" stroke-linecap="round" opacity="0.35"></path>
+
+<path d="M120 455 Q185 495 255 560" fill="none" stroke="url(#salt)" stroke-width="26" stroke-linecap="round" opacity="0.85"></path>
+<g class="vein">
+
+<path d="M170 200 Q163.0 255.2 130 300" fill="none" stroke="#F5D90A" stroke-width="5" stroke-linecap="round"></path>
+
+<path d="M130 300 Q169.6 353.0 230 380" fill="none" stroke="#F5D90A" stroke-width="6" stroke-linecap="round"></path>
+
+<path d="M230 380 Q287.8 397.0 330 440" fill="none" stroke="#F5D90A" stroke-width="8" stroke-linecap="round"></path>
+
+<path d="M330 440 Q362.8 416.5 380 380" fill="none" stroke="#F5D90A" stroke-width="12" stroke-linecap="round"></path>
+
+<path d="M380 380 Q358.8 257.4 400 140" fill="none" stroke="#F5D90A" stroke-width="8" stroke-linecap="round"></path>
+
+<path d="M400 140 Q470.9 195.8 560 210" fill="none" stroke="#F5D90A" stroke-width="6" stroke-linecap="round"></path>
+
+<path d="M560 210 Q591.7 249.8 600 300" fill="none" stroke="#F5D90A" stroke-width="5" stroke-linecap="round"></path>
+
+<path d="M600 300 Q557.0 342.2 540 400" fill="none" stroke="#F5D90A" stroke-width="7" stroke-linecap="round"></path>
+
+<path d="M540 400 Q515.4 449.1 470 480" fill="none" stroke="#F5D90A" stroke-width="9" stroke-linecap="round"></path>
+
+<path d="M470 480 Q483.9 529.0 520 565" fill="none" stroke="#F5D90A" stroke-width="7" stroke-linecap="round"></path>
+
+<path d="M470 480 Q453.6 540.3 410 585" fill="none" stroke="#F5D90A" stroke-width="11" stroke-linecap="round"></path>
+
+<path d="M410 585 Q372.3 596.5 345 625" fill="none" stroke="#F5D90A" stroke-width="7" stroke-linecap="round"></path>
+
+<path d="M345 625 Q313.3 646.6 275 650" fill="none" stroke="#F5D90A" stroke-width="5" stroke-linecap="round"></path>
+
+<path d="M380 380 Q412.0 441.7 470 480" fill="none" stroke="#F5D90A" stroke-width="6" stroke-linecap="round"></path>
+
+<path d="M520 565 Q467.6 589.3 410 585" fill="none" stroke="#F5D90A" stroke-width="5" stroke-linecap="round"></path>
+
+</g>
+
+<path class="flow" d="M230 380 Q287.8 397.0 330 440" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M330 440 Q362.8 416.5 380 380" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M380 380 Q358.8 257.4 400 140" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M600 300 Q557.0 342.2 540 400" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M540 400 Q515.4 449.1 470 480" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M470 480 Q483.9 529.0 520 565" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M470 480 Q453.6 540.3 410 585" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<path class="flow" d="M410 585 Q372.3 596.5 345 625" fill="none" stroke="#FFF6C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15"></path>
+
+<circle class="halo" cx="380" cy="380" r="14" fill="none" stroke="#F5D90A" stroke-width="1.5" opacity="0.7"></circle>
+
+<g>
+<ellipse cx="170" cy="200" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-45 170 200)"></ellipse>
+<text x="182" y="190" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Manaus</text>
+</g>
+
+<g>
+<ellipse cx="400" cy="140" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(2 400 140)"></ellipse>
+<text x="412" y="130" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Belém</text>
+</g>
+
+<g>
+<ellipse cx="560" cy="210" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-41 560 210)"></ellipse>
+<text x="572" y="200" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Fortaleza</text>
+</g>
+
+<g>
+<ellipse cx="600" cy="300" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(6 600 300)"></ellipse>
+<text x="612" y="290" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Recife</text>
+</g>
+
+<g>
+<ellipse cx="540" cy="400" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-37 540 400)"></ellipse>
+<text x="552" y="390" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Salvador</text>
+</g>
+
+<g>
+<ellipse cx="380" cy="380" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(10 380 380)"></ellipse>
+<text x="392" y="370" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Brasília</text>
+</g>
+
+<g>
+<ellipse cx="330" cy="440" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-33 330 440)"></ellipse>
+<text x="342" y="430" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Goiânia</text>
+</g>
+
+<g>
+<ellipse cx="470" cy="480" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(14 470 480)"></ellipse>
+<text x="482" y="470" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">BH</text>
+</g>
+
+<g>
+<ellipse cx="520" cy="565" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-29 520 565)"></ellipse>
+<text x="532" y="555" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Rio</text>
+</g>
+
+<g>
+<ellipse cx="410" cy="585" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(18 410 585)"></ellipse>
+<text x="422" y="575" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">São Paulo</text>
+</g>
+
+<g>
+<ellipse cx="345" cy="625" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-25 345 625)"></ellipse>
+<text x="357" y="615" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Curitiba</text>
+</g>
+
+<g>
+<ellipse cx="275" cy="650" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(22 275 650)"></ellipse>
+<text x="287" y="640" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">P. Alegre</text>
+</g>
+
+<g>
+<ellipse cx="230" cy="380" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(-21 230 380)"></ellipse>
+<text x="242" y="370" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">Cuiabá</text>
+</g>
+
+<g>
+<ellipse cx="130" cy="300" rx="9" ry="6" fill="#EFE6CC" stroke="#0B0F0A" stroke-width="2" transform="rotate(26 130 300)"></ellipse>
+<text x="142" y="290" fill="#EFE6CC" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.04em">P. Velho</text>
+</g>
+
+<text x="128" y="436" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="0.12em">SAL</text>
+</g>
+
+<line x1="690.0" y1="350.0" x2="702.0" y2="350.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="688.7" y1="379.6" x2="694.7" y2="380.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="684.8" y1="409.0" x2="690.7" y2="410.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="678.4" y1="438.0" x2="684.2" y2="439.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="669.5" y1="466.3" x2="675.1" y2="468.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="658.1" y1="493.7" x2="663.6" y2="496.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="644.4" y1="520.0" x2="654.8" y2="526.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="628.5" y1="545.0" x2="633.4" y2="548.5" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="610.5" y1="568.5" x2="615.1" y2="572.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="590.4" y1="590.4" x2="594.7" y2="594.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="568.5" y1="610.5" x2="572.4" y2="615.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="545.0" y1="628.5" x2="548.5" y2="633.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="520.0" y1="644.4" x2="526.0" y2="654.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="493.7" y1="658.1" x2="496.2" y2="663.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="466.3" y1="669.5" x2="468.3" y2="675.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="438.0" y1="678.4" x2="439.6" y2="684.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="409.0" y1="684.8" x2="410.1" y2="690.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="379.6" y1="688.7" x2="380.2" y2="694.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="350.0" y1="690.0" x2="350.0" y2="702.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="320.4" y1="688.7" x2="319.8" y2="694.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="291.0" y1="684.8" x2="289.9" y2="690.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="262.0" y1="678.4" x2="260.4" y2="684.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="233.7" y1="669.5" x2="231.7" y2="675.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="206.3" y1="658.1" x2="203.8" y2="663.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="180.0" y1="644.4" x2="174.0" y2="654.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="155.0" y1="628.5" x2="151.5" y2="633.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="131.5" y1="610.5" x2="127.6" y2="615.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="109.6" y1="590.4" x2="105.3" y2="594.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="89.5" y1="568.5" x2="84.9" y2="572.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="71.5" y1="545.0" x2="66.6" y2="548.5" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="55.6" y1="520.0" x2="45.2" y2="526.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="41.9" y1="493.7" x2="36.4" y2="496.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="30.5" y1="466.3" x2="24.9" y2="468.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="21.6" y1="438.0" x2="15.8" y2="439.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="15.2" y1="409.0" x2="9.3" y2="410.1" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="11.3" y1="379.6" x2="5.3" y2="380.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="10.0" y1="350.0" x2="-2.0" y2="350.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="11.3" y1="320.4" x2="5.3" y2="319.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="15.2" y1="291.0" x2="9.3" y2="289.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="21.6" y1="262.0" x2="15.8" y2="260.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="30.5" y1="233.7" x2="24.9" y2="231.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="41.9" y1="206.3" x2="36.4" y2="203.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="55.6" y1="180.0" x2="45.2" y2="174.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="71.5" y1="155.0" x2="66.6" y2="151.5" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="89.5" y1="131.5" x2="84.9" y2="127.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="109.6" y1="109.6" x2="105.3" y2="105.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="131.5" y1="89.5" x2="127.6" y2="84.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="155.0" y1="71.5" x2="151.5" y2="66.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="180.0" y1="55.6" x2="174.0" y2="45.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="206.3" y1="41.9" x2="203.8" y2="36.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="233.7" y1="30.5" x2="231.7" y2="24.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="262.0" y1="21.6" x2="260.4" y2="15.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="291.0" y1="15.2" x2="289.9" y2="9.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="320.4" y1="11.3" x2="319.8" y2="5.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="350.0" y1="10.0" x2="350.0" y2="-2.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="379.6" y1="11.3" x2="380.2" y2="5.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="409.0" y1="15.2" x2="410.1" y2="9.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="438.0" y1="21.6" x2="439.6" y2="15.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="466.3" y1="30.5" x2="468.3" y2="24.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="493.7" y1="41.9" x2="496.2" y2="36.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="520.0" y1="55.6" x2="526.0" y2="45.2" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="545.0" y1="71.5" x2="548.5" y2="66.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="568.5" y1="89.5" x2="572.4" y2="84.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="590.4" y1="109.6" x2="594.7" y2="105.3" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="610.5" y1="131.5" x2="615.1" y2="127.6" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="628.5" y1="155.0" x2="633.4" y2="151.5" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="644.4" y1="180.0" x2="654.8" y2="174.0" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="658.1" y1="206.3" x2="663.6" y2="203.8" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="669.5" y1="233.7" x2="675.1" y2="231.7" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="678.4" y1="262.0" x2="684.2" y2="260.4" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="684.8" y1="291.0" x2="690.7" y2="289.9" stroke="#3B4734" stroke-width="1"></line>
+
+<line x1="688.7" y1="320.4" x2="694.7" y2="319.8" stroke="#3B4734" stroke-width="1"></line>
+
+</svg>
+<div style="position: absolute; top: 4%; right: 2%; transform: rotate(8deg); background: #EFE6CC; color: #0B0F0A; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; padding: 8px 10px; border-radius: 2px">
+<div style="font-weight: 600">PLACA 01 · BRASIL</div>
+<div>14 flocos · 1 serra de sal</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA48E">
+<span>crescendo há 14h22</span>
+<span>1.500 nós · 4.500 tubos</span>
+<span>roda no seu aparelho, sem servidor</span>
+</div>
+</section>
+
+<section style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-top: 12px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Na sua mão</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+
+<button type="button" aria-pressed="true" style="min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px; text-align: left; cursor: pointer; font-family: inherit; border-radius: 14px 4px 14px 4px; background: #F5D90A; color: #0B0F0A; border: 1px solid #F5D90A">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">Aveia</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.3">vira cidade</span>
+</button>
+
+<button type="button" aria-pressed="false" style="min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px; text-align: left; cursor: pointer; font-family: inherit; border-radius: 14px 4px 14px 4px; background: #161E14; color: #EFE6CC; border: 1px solid #2A3326">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">Sal</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.3">vira barreira</span>
+</button>
+
+<button type="button" aria-pressed="false" style="min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px; text-align: left; cursor: pointer; font-family: inherit; border-radius: 14px 4px 14px 4px; background: #161E14; color: #EFE6CC; border: 1px solid #2A3326">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">Raspa</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.3">apaga</span>
+</button>
+
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #B9C0AC">Clique e solte um floco. É comida: o bolor vai atrás.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Fome do bolor</h2>
+<div style="display: flex; gap: 6px; background: #161E14; border: 1px solid #2A3326; border-radius: 999px; padding: 5px">
+
+<button type="button" aria-pressed="false" style="flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; background: transparent; color: #EFE6CC">Magra</button>
+
+<button type="button" aria-pressed="true" style="flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; background: #F5D90A; color: #0B0F0A">Média</button>
+
+<button type="button" aria-pressed="false" style="flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; background: transparent; color: #EFE6CC">Gulosa</button>
+
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #EFE6CC">Já sobra energia pra uns atalhos e as primeiras rotas de reserva.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Carregar capitais</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Jogar aveia</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; background: transparent; color: #EFE6CC; border: 1px solid #3B4734; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Lavar a placa</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 0; border-top: 1px dashed #2A3326">
+<h2 style="margin: 14px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9AA48E">Leitura da placa</h2>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed #2A3326">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700">Tubo gasto</span>
+<span style="font-size: 13px; line-height: 1.35; color: #9AA48E">comparado com o mínimo possível em linha reta</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; color: #F5D90A; letter-spacing: -0.03em; white-space: nowrap">1,19×</span>
+</div>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed #2A3326">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700">Volta extra</span>
+<span style="font-size: 13px; line-height: 1.35; color: #9AA48E">quanto a viagem é mais longa que a linha reta</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; color: #F5D90A; letter-spacing: -0.03em; white-space: nowrap">1,22×</span>
+</div>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed #2A3326">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700">Aguenta corte</span>
+<span style="font-size: 13px; line-height: 1.35; color: #9AA48E">da rede pode cair sem ilhar nenhuma cidade</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; color: #F5D90A; letter-spacing: -0.03em; white-space: nowrap">18%</span>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

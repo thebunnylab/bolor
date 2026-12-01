@@ -91,7 +91,7 @@ A lei de cada par é a do artigo; a soma faz um trecho que muitos pares
 dividem virar um tronco largo, e faz a largura do trecho de uma cidade
 não depender de quantas cidades há no mapa.
 
-O modelo está em [`src/mold.rs`](src/mold.rs), sem dependência nenhuma,
+O modelo está em [`src/application/mold.rs`](src/application/mold.rs), sem dependência nenhuma,
 com testes: o fluido se conserva em todo nó; duas cidades terminam com uma
 estrada só; mais apetite dá mais rede e mais rotas alternativas; uma
 barreira manda a estrada dar a volta; sozinho, o bolor murcha.
@@ -107,10 +107,9 @@ barreira manda a estrada dar a volta; sozinho, o bolor murcha.
 - É um método que acha um bom equilíbrio, não a rede ótima.
 - O mapa das capitais usa só latitude e longitude: não há litoral nem
   fronteira desenhados, e o bolor não sabe o que é mar.
-- A página foi desenhada para tela de mesa. No celular ela aparece
-  inteira, reduzida.
 - Do desenho ficaram de fora o balanço do adesivo, o halo na cidade de
-  origem e os flocos tortos: cada floco é uma elipse reta.
+  origem e os flocos tortos: cada floco é uma elipse reta. No celular, a
+  dica de cada ferramenta não aparece.
 
 ## Como rodar
 
@@ -123,7 +122,7 @@ cargo install --git https://github.com/thebunnylab/bunny_ui bunny-cli
 bunny run -d web       # no navegador, em http://localhost:8080
 bunny run              # como app nativo neste computador
 bunny build web        # o site pronto para publicar, em build/web
-cargo test             # os testes do modelo
+cargo test             # os testes do modelo e dos textos
 ```
 
 O `Cargo.toml` fixa o bunny-ui no último commit da `main` dele, e a página
@@ -145,18 +144,39 @@ no seu aparelho.
 
 ## Onde está cada coisa
 
+O código está em inglês. Os textos que o visitante lê estão em português,
+num arquivo só.
+
 | Arquivo | O que tem |
 |---|---|
-| [`src/mold.rs`](src/mold.rs) | O modelo, as medidas da rede e os testes. Não depende do framework |
-| [`src/scene.rs`](src/scene.rs) | O bolor da página, os nomes das cidades e as ferramentas da mão |
-| [`src/model.rs`](src/model.rs) | O view model: o que a página mostra do bolor e os comandos |
-| [`src/field.rs`](src/field.rs) | A placa de Petri: pinta o vidro, o bolor, a aveia e o sal, e recebe o mouse |
-| [`src/views.rs`](src/views.rs) | Os componentes: a página em três colunas, as teclas e as leituras |
-| [`src/lib.rs`](src/lib.rs) | A raiz, que cria o view model |
+| [`src/application/mold.rs`](src/application/mold.rs) | O modelo do bolor e as medidas da rede. Não depende do framework |
+| [`src/application/mold_tests.rs`](src/application/mold_tests.rs) | Os cinco fatos que o modelo tem que cumprir |
+| [`src/application/culture.rs`](src/application/culture.rs) | A cultura: o bolor na placa, a aveia, o sal, a fome e o relógio |
+| [`src/presentation/bench.rs`](src/presentation/bench.rs) | As views: a bancada de mesa, a coluna de celular e os componentes que as duas dividem |
+| [`src/presentation/bench_vm.rs`](src/presentation/bench_vm.rs) | O view model (`#[observable]`): o que a página mostra e os comandos |
+| [`src/presentation/plate.rs`](src/presentation/plate.rs) | A placa de Petri: pinta o vidro, o bolor, a aveia e o sal, e recebe o toque |
+| [`src/presentation/ground.rs`](src/presentation/ground.rs) | O fundo da página, que também mede a janela |
+| [`src/presentation/strings.rs`](src/presentation/strings.rs) | Todos os textos da página e o jeito de escrever números, com testes |
+| [`src/lib.rs`](src/lib.rs) | A raiz: cria o view model e entrega à página |
 | [`web/index.html`](web/index.html) | A página que hospeda o app no navegador; carrega as fontes antes do app |
-| [`design/DESIGN.md`](design/DESIGN.md) | A direção de design: cores, tipografia, a placa, os textos |
-| [`design/mockup.dc.html`](design/mockup.dc.html) | O mockup da tela, como saiu do canvas de design |
-| [`design/page.html`](design/page.html) | O mockup achatado em HTML estático, a entrada do conversor |
+| [`design/DESIGN.md`](design/DESIGN.md) | A direção de design: cores, tipografia, a placa, os textos, mesa e celular |
+| [`design/mockup-desktop.html`](design/mockup-desktop.html), [`mockup-mobile.html`](design/mockup-mobile.html) | Os dois mockups, em HTML estático |
+| [`design/page.html`](design/page.html) | O mockup de mesa achatado, a primeira entrada do conversor |
+
+## Mesa e celular
+
+É uma página só. O fundo da página mede a janela, e a página escolhe a
+composição que cabe:
+
+- **1.100 px ou mais:** a bancada em três colunas — a história, a placa,
+  os controles.
+- **Menos que isso:** uma coluna, na ordem do polegar — nome, placa em
+  largura total, as três leituras em cartões, a fome, as ferramentas e
+  os comandos. A história fica atrás do botão **i**.
+
+As duas usam os mesmos componentes: `dish(vm).small(true)`,
+`tool_key(vm, Tool::Oat).small(true)`. A placa pequena tira os nomes das
+cidades, aumenta os flocos e engrossa as veias.
 
 ## Do desenho ao código
 
@@ -165,15 +185,16 @@ pelo conversor do próprio framework:
 
 ```bash
 bunny import html design/page.html --out page.rs
+bunny import html design/mockup-mobile.html --out mobile.rs
 ```
 
 Ele abre a página num Chrome sem janela, lê cada caixa e o estilo
 calculado dela, e escreve um módulo com `pub fn view() -> impl View`:
 fontes, tamanhos, cores, cantos, bordas e rotações já como modificadores.
-O `src/views.rs` é esse módulo com nome nos componentes, as três colunas
-flexíveis no lugar das larguras fixas, e os controles ligados ao view
+O `src/presentation/bench.rs` são esses módulos com nome nos componentes,
+larguras flexíveis no lugar das fixas, e os controles ligados ao view
 model. A placa não passa pelo conversor: ela é pintada à mão em
-`src/field.rs`, quadro a quadro.
+`src/presentation/plate.rs`, quadro a quadro.
 
 ## Sobre o código
 

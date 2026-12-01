@@ -6,9 +6,9 @@
 
 use bunny_ui::prelude::*;
 
-use crate::model::BolorModel;
-use crate::mold::Node;
-use crate::scene::{self, SIDE, SPACING, on_agar};
+use super::bench_vm::BenchViewModel;
+use crate::application::culture::{self, SIDE, SPACING, on_agar};
+use crate::application::mold::Node;
 
 const PLATE: Color = Color::hex(0x111810);
 const LINE: Color = Color::hex(0x2A3326);
@@ -23,9 +23,12 @@ const DOTTED: f64 = 336.0;
 const RING: f64 = 346.0;
 const MARK: f64 = 340.0;
 
-/// The custom element behind [`crate::views::Dish`].
-pub struct Culture {
-    pub vm: BolorModel,
+/// The custom element behind [`super::bench::Dish`].
+pub struct Plate {
+    pub vm: BenchViewModel,
+    /// A phone's plate: no names, larger flakes, thicker veins — what
+    /// reads at half the size.
+    pub small: bool,
 }
 
 /// How the plate's own units sit in the box: one scale, centred. The
@@ -90,7 +93,7 @@ fn chance(node: usize, salt: u32) -> f64 {
     (seed >> 11) as f64 / (1u64 << 53) as f64
 }
 
-impl Culture {
+impl Plate {
     /// The glass: the agar, two rings, and seventy-two marks, one long
     /// in six — the marks of labware.
     fn glass(fit: Fit, painter: &mut Painter) {
@@ -122,7 +125,7 @@ impl Culture {
     }
 }
 
-impl CustomElement for Culture {
+impl CustomElement for Plate {
     fn paint(&self, ctx: &PaintCtx, painter: &mut Painter) {
         // reading the pulse is what repaints the plate when the mold moved
         let pulse = self.vm.pulse.get().get();
@@ -130,9 +133,10 @@ impl CustomElement for Culture {
         // the veins breathe: a slow swell every 3.4 seconds
         let breath = 0.80 + 0.14 * (seconds / 3.4 * std::f64::consts::TAU).sin();
         let fit = Fit::new(ctx.size());
+        let bold = if self.small { 1.3 } else { 1.0 };
         Self::glass(fit, painter);
-        scene::read(|scene| {
-            let mold = &scene.mold;
+        culture::read(|culture| {
+            let mold = &culture.mold;
             for (index, node) in mold.nodes.iter().enumerate() {
                 if !on_agar(node) {
                     continue;
@@ -154,7 +158,7 @@ impl CustomElement for Culture {
                 widest[tube.a] = widest[tube.a].max(tube.d);
                 widest[tube.b] = widest[tube.b].max(tube.d);
                 let (a, b) = (mold.nodes[tube.a], mold.nodes[tube.b]);
-                let (radius, color) = (width(tube.d), vein(tube.d, breath));
+                let (radius, color) = (width(tube.d) * bold, vein(tube.d, breath));
                 for along in [0.25, 0.5, 0.75] {
                     fit.dot(painter, a.x + (b.x - a.x) * along, a.y + (b.y - a.y) * along, radius, color);
                 }
@@ -166,20 +170,25 @@ impl CustomElement for Culture {
             }
             for (node, d) in mold.nodes.iter().zip(&widest) {
                 if *d > 0.0 {
-                    fit.dot(painter, node.x, node.y, width(*d), vein(*d, breath));
+                    fit.dot(painter, node.x, node.y, width(*d) * bold, vein(*d, breath));
                 }
             }
             // oat flakes: cream, with a dark edge that lifts them off the mold
+            // a flake is 18 by 12 on the bench, and 24 by 16 points on a phone
+            let (wide, tall) = if self.small { (12.0 / fit.scale, 8.0 / fit.scale) } else { (9.0, 6.0) };
             for city in &mold.cities {
                 let node = mold.nodes[*city];
-                painter.fill_ellipse(fit.rect(node.x, node.y, 11.0, 8.0), AGAR);
-                painter.fill_ellipse(fit.rect(node.x, node.y, 9.0, 6.0), CREAM);
+                painter.fill_ellipse(fit.rect(node.x, node.y, wide * 1.22, tall * 1.3), AGAR);
+                painter.fill_ellipse(fit.rect(node.x, node.y, wide, tall), CREAM);
+            }
+            if self.small {
+                return;
             }
             let mut font = painter.font();
             font.size = (12.0 * fit.scale).clamp(9.0, 14.0);
             font.design = FontDesign::Mono;
             font.family = bunny_ui::text_engine::Family::named("JetBrains Mono");
-            for (city, name) in &scene.names {
+            for (city, name) in &culture.names {
                 let node = mold.nodes[*city];
                 let at = Point { x: fit.left + (node.x + 13.0) * fit.scale, y: fit.top + (node.y - 20.0) * fit.scale };
                 painter.text_in(at, *name, CREAM, font);

@@ -6,40 +6,33 @@
 //!
 //! | Module | What it holds |
 //! |---|---|
-//! | [`mold`] | The model: tubes, pressures, growth, and the measures of a network. No framework. |
-//! | [`scene`] | The one mold of the page, its cities' names, and the hand's tools. |
-//! | [`model`] | The view model: what the page shows of the mold, and its commands. |
-//! | [`field`] | The box that paints the mold and takes the hand. |
-//! | [`views`] | The components: the page, the panel and its cards. |
+//! | [`application`] | The experiment: the mold's model and the culture on the plate. No views. |
+//! | [`presentation`] | The page: views, their view model, the plate's picture, and the words. |
+//!
+//! The code is in English. The words a visitor reads are Portuguese, and
+//! they live in one file: [`presentation::strings`].
 
 #![forbid(unsafe_code)]
 
-pub mod field;
-pub mod model;
-pub mod mold;
-pub mod scene;
-pub mod views;
+pub mod application;
+pub mod presentation;
 
 use bunny_ui::prelude::*;
 
-/// The root: it owns the view model, and hands it to the page.
-#[derive(Clone, Copy)]
-struct Root;
+/// The root: it owns the view model, and hands it to the page. `main`
+/// mounts it; the derive wrote `root()`.
+#[derive(Component, Clone, Copy)]
+pub struct Root;
 
 impl View for Root {
     fn body(self) -> impl View {
-        let vm = view_model(model::BolorModel::new);
-        views::page(vm)
+        let vm = view_model(presentation::bench_vm::BenchViewModel::new);
+        presentation::bench::page(vm)
     }
-}
-
-/// The first view the app shows.
-pub fn home() -> impl View {
-    Root
 }
 
 /// What Studio and `bunny preview` show while you work.
 #[bunny_ui::preview]
-fn home_preview() -> impl View {
-    home()
+fn root_preview() -> impl View {
+    root()
 }

@@ -1,7 +1,7 @@
 # Bolor — direção de design (handoff)
 
-Referência visual: `design/mockup.dc.html` (mockup HTML da tela inteira,
-com as interações de ferramenta e fome funcionando). Este arquivo é a
+Referência visual: `design/mockup-desktop.html` (mockup HTML da tela inteira; abre direto no navegador,
+snapshot com fome "Média" e ferramenta "Aveia". Os `.dc.html` em `design/canvas-src/` são a fonte do canvas de design e só renderizam lá). Este arquivo é a
 especificação para portar o visual e o texto para o app em bunny-ui
 (`src/views.rs`, `src/field.rs`, `src/model.rs`).
 
@@ -145,6 +145,33 @@ Limpar → **Lavar a placa**
 
 Os valores do mockup (1,19× etc.) são ilustrativos; no app continuam
 vindo de `measure`.
+
+## Celular (~390 px)
+
+Referência: `design/mockup-mobile.html`. Uma coluna só, sem rolagem
+numa tela típica, nesta ordem:
+
+1. **Topo:** "bolor" numa linha (44 px, 800, MOLD) + "espécime nº 07"
+   em mono MUTED; à direita, botão redondo de info (44 px) que abre a
+   história de origem e a citação (saem da tela principal).
+2. **Título:** "O melhor planejador de rotas não tem cérebro." (23 px,
+   700). O texto de apoio sai da tela principal e vai para o info.
+3. **Placa:** largura total (358 px). Sem nomes de cidade (só os
+   flocos, maiores: elipse 24×16); traços engrossados ~1,3× para ler no
+   tamanho pequeno. Adesivo menor (13 px) no canto inferior esquerdo,
+   sobrepondo a borda; etiqueta "PLACA 01 · 14 flocos · 1 sal" no canto
+   superior direito.
+4. **Leituras:** três cartões lado a lado (borda tracejada LINE), valor
+   em mono 22 px MOLD + nome em 12 px. Sem as notas.
+5. **Fome:** pílula segmentada com rótulo "FOME" embutido à esquerda;
+   texto de humor logo abaixo (13 px, SOFT).
+6. **Ferramentas:** três botões de 64 px (nome 20 px + função mono
+   10 px), mesmos estados do desktop. A dica de cada ferramenta pode
+   virar um aviso curto sobre a placa ao trocar de ferramenta.
+7. **Ações:** Capitais · Jogar aveia · Lavar placa, pílulas iguais
+   dividindo a largura, ≥44 px.
+
+Ferramentas e fome ficam no terço de baixo, ao alcance do polegar.
 
 ## Fora de escopo deste handoff
 
